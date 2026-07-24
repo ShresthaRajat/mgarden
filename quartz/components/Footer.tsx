@@ -12,7 +12,7 @@ export default ((opts?: Options) => {
       <footer class={`${displayClass ?? ""}`}>
         <p>
           Made by Rajat Shrestha using{" "}
-          <a href="https://quartz.jzhao.xyz/">Quartz</a>, © 2023
+          <a href="https://quartz.jzhao.xyz/">Quartz</a>, © 2026
         </p>
         <ul>
           {Object.entries(links).map(([text, link]) => (
