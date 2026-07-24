@@ -1,0 +1,44 @@
+@use "./base.scss";
+
+// =============================================================
+// Home page graph — make the body graph dominate the viewport.
+// Use body[data-slug="index"] for surgical targeting + !important
+// because the graph init script reads offsetHeight at boot time
+// and we need the height locked before that runs.
+// =============================================================
+
+// 1. Force height on the .graph-outer (the bordered box)
+body[data-slug="index"] .graph > .graph-outer {
+  height: 75vh !important;
+  min-height: 600px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 1.5rem 0 !important;
+  overflow: hidden !important;
+}
+
+// 2. Fill the .graph-container (the inner div whose offsetHeight is read
+//    by the graph init script — without this, canvas defaults to 250px)
+body[data-slug="index"] .graph > .graph-outer > .graph-container {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+// 3. Make the rendered canvas itself fill the container
+body[data-slug="index"] .graph canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+// 4. Hide the small "Graph View" heading on home page (the graph IS the page)
+body[data-slug="index"] .graph > h3 {
+  display: none !important;
+}
+
+// 5. Hide article meta clutter on home page (date, "1 min read", tag pill)
+body[data-slug="index"] .content-meta,
+body[data-slug="index"] .tags {
+  display: none !important;
+}
