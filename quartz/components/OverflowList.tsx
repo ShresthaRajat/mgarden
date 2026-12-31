@@ -22,26 +22,27 @@ export default () => {
     ),
     overflowListAfterDOMLoaded: `
 document.addEventListener("nav", (e) => {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      const parentUl = entry.target.parentElement
-      if (!parentUl) return
-      if (entry.isIntersecting) {
-        parentUl.classList.remove("gradient-active")
-      } else {
-        parentUl.classList.add("gradient-active")
-      }
-    }
-  })
-
   const ul = document.getElementById("${id}")
   if (!ul) return
 
-  const end = ul.querySelector(".overflow-end")
-  if (!end) return
+  // fade only while there is more list below; the trailing .overflow-end spacer does not count
+  const update = () => {
+    const spacer = ul.querySelector(":scope > .overflow-end")?.clientHeight ?? 0
+    const hidden = ul.scrollHeight - ul.clientHeight - ul.scrollTop
+    ul.classList.toggle("gradient-active", hidden > spacer + 1)
+  }
 
-  observer.observe(end)
-  window.addCleanup(() => observer.disconnect())
+  const resize = new ResizeObserver(update)
+  resize.observe(ul)
+  const mutation = new MutationObserver(update)
+  mutation.observe(ul, { childList: true, subtree: true, attributes: true })
+  ul.addEventListener("scroll", update, { passive: true })
+
+  window.addCleanup(() => {
+    resize.disconnect()
+    mutation.disconnect()
+    ul.removeEventListener("scroll", update)
+  })
 })
 `,
   }

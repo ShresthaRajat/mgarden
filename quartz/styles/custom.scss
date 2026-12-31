@@ -75,3 +75,10 @@ body footer {
     opacity: 1;
   }
 }
+
+// Right sidebar lists: the overflow fade (only on while there is more to scroll to) stays
+// on the last line and never goes fully transparent.
+.toc ul.overflow.gradient-active,
+.backlinks ul.overflow.gradient-active {
+  mask-image: linear-gradient(to bottom, black calc(100% - 1.5rem), rgba(0, 0, 0, 0.45) 100%);
+}
