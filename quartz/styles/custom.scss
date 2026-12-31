@@ -1,5 +1,12 @@
 @use "./base.scss";
 
+// The portfolio's font stack. The doubled :root outranks the generated theme variables.
+:root:root {
+  --titleFont: "Helvetica Neue", Helvetica, "Inter Tight", Arial, sans-serif;
+  --headerFont: var(--titleFont);
+  --bodyFont: var(--titleFont);
+}
+
 // =============================================================
 // Home page graph — make the body graph dominate the viewport.
 // Use body[data-slug="index"] for surgical targeting + !important
