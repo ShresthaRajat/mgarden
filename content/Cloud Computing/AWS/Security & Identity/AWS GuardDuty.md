@@ -13,5 +13,5 @@ Amazon GuardDuty is a threat detection service that continuously monitors your 
 • Continuous monitoring for events across:
 	• AWS [CloudTrail](Cloud%20Computing/AWS/Monitoring/CloudTrail.md) Management Events
 	• AWS CloudTrail [S3](Cloud%20Computing/AWS/Storage/S3.md) Data Events
-	• Amazon [VPC ](VPC%20)Flow Logs
+	• Amazon [VPC](Cloud%20Computing/AWS/Networking/VPC.md) Flow Logs
 	• DNS Logs
