@@ -34,6 +34,7 @@ export const sharedPageComponents: SharedLayout = {
   afterBody: [],
   footer: Component.Footer({
     links: {
+      "shrestharajat.com": "https://shrestharajat.com",
       LinkedIn: "https://linkedin.com/in/shrestharajat",
       GitHub: "https://github.com/ShresthaRajat",
       Credly: "https://www.credly.com/users/shrestharajat",
