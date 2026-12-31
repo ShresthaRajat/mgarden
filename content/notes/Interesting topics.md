@@ -1,6 +1,7 @@
 ---
 draft: true
-title: Intresting topics
+aliases: ["notes/Intresting topics"]
+title: Interesting topics
 date created: Monday, July 10th 2023, 12:40:08 am
 date modified: Monday, July 10th 2023, 12:40:39 am
 ---

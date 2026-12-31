@@ -1,7 +1,7 @@
 ---
 tags: [cyber-security, security]
-title: Intusion Detection System (IDS)
-aliases: [Intusion Detection System (IDS)]
+title: Intrusion Detection System (IDS)
+aliases: [Intusion Detection System (IDS), Intrusion Detection System (IDS)]
 linter-yaml-title-alias: Intusion Detection System (IDS)
 date created: Monday, July 10th 2023, 12:40:08 am
 date modified: Monday, July 10th 2023, 12:40:42 am

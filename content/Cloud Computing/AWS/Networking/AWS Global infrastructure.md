@@ -11,7 +11,7 @@ date modified: Monday, July 10th 2023, 12:40:43 am
 ![](Attachments/Pasted%20image%2020230305151607.png)
 
 ### Regions
-**Geographically distinct** Location with AWS datacentres clustered around multiple [#Avilability Zones AZ](#Avilability%20Zones%20AZ) within the same region. There are 22 Geographic Regions set up by AWS all around the world.
+**Geographically distinct** Location with AWS datacentres clustered around multiple [#Availability Zones AZ](#Availability%20Zones%20AZ) within the same region. There are 22 Geographic Regions set up by AWS all around the world.
 
 - 22 Regions
 - Largest region = US-EAST
@@ -20,7 +20,7 @@ date modified: Monday, July 10th 2023, 12:40:43 am
 
 ![AWS Regions map](Attachments/AWS%20Regions%20map.png)
 
-### Avilability Zones [AZ]
+### Availability Zones [AZ]
 
 One or more Datacenters within a AWS Region.
 

@@ -42,7 +42,7 @@ Features:
 	- 100TB Clustered (45 TB per node)
 
 
-# Snow Mobile#
+# Snowmobile
 Made for Exabyte size data migration
 
 A 45-foot long ruggedized shipping container, pulled by a semi-trailer truck. transfer up to 100PB per Snowmobile.

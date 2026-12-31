@@ -17,7 +17,7 @@ date modified: Monday, July 10th 2023, 12:40:43 am
 
 58 Regions available across 140 Countries
 
-### Pared Regions
+### Paired Regions
 Each region is pared with another region 300 miles away.
 One region is updated at a time to ensure no outages
 Services are relied on pared region for [[Disaster Recovery Concept|Disaster Recovery]]

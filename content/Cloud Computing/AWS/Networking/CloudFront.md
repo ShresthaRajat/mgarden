@@ -92,7 +92,7 @@ By default a Distribution allows everyone to have access.
 
 The signed URL **allows the user to download or stream the content**. This step is automatic; the user usually doesn't have to do anything additional to access the content. For example, if a user is accessing your content in a web browser, your application returns the signed URL to the browser. Also see [S3 Presigned URLs](Cloud%20Computing/AWS/Storage/S3.md#S3%20Presigned%20URLs) which gives user temporary access to a file in the bucket.
 
-In order to use Signed URLs or Signed Cookies you need to have an [Original Identity Access (OAI)](#Original%20Identity%20Access%20(OAI)).
+In order to use Signed URLs or Signed Cookies you need to have an [Origin Access Identity (OAI)](#Origin%20Access%20Identity%20(OAI)).
 To controll the access of content by users 
 
 ![](Attachments/Pasted%20image%2020230312213555.png)
@@ -103,7 +103,7 @@ To controll the access of content by users
 • Can also be used when you want to provide access to multiple restricted files (Signed URLs are for individual files)
 
 
-### Original Identity Access (OAI)
+### Origin Access Identity (OAI)
 A virtual user identity that will be users to give your CloudFront Distribution permission to fetch a private object.
 
 ![](Attachments/Pasted%20image%2020230312214745.png)

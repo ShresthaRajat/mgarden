@@ -22,7 +22,7 @@ Zero Trust proposes that by inherently trusting all users or devices within a ne
 
 By comparison, the argument with Zero Trust is that organizations should assume their network has already been compromised and implement strategies or technologies to minimize further risk. Several of those strategies include:
 
-### Segregation of Duties (SoD) (Guiding Principals)
+### Segregation of Duties (SoD) (Guiding Principles)
 
 This principle describes the idea that no one individual or device should have full access to all of an organization’s critical IT sources. If that were to happen, then a hacker who gains control of that individual or device’s security credentials would have unfettered access to everything in the corporate network.
 

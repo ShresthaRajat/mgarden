@@ -14,7 +14,7 @@ There are two types of pools: [Cognito Identity Pools](#Cognito%20Identity%20Poo
 
 
 
-## Web Identity Federation and IpD
+## Web Identity Federation and IdP
 
 ### Web Identity Federation
 To exchange identity and security information between an [#Identity Provider IdP](#Identity%20Provider%20IdP) and application.

@@ -10,7 +10,7 @@ It is a fully managed Petabase-sized [Data Warehouse](Software%20Engineering/Dat
 
 ![](Attachments/Pasted%20image%2020230324223315.png)
 
-## Redshift Data Sourcees
+## Redshift Data Sources
 We can fetch data from many places, like:
 - [RDS](Cloud%20Computing/AWS/Databases/RDS.md)
 - [DynamoDB](Cloud%20Computing/AWS/Databases/DynamoDB.md)

@@ -8,7 +8,7 @@ date modified: Monday, July 10th 2023, 12:40:43 am
 
 Cloud is basically someone else's computer. This practice abstracts away the heavy configuration required to support the traditional 
 
-## Benifits of Cloud Computing:
+## Benefits of Cloud Computing:
 
 1. Exchange capital data consistency model one time expense to variable timely expense
 2. Benefit from a pool of shared resources

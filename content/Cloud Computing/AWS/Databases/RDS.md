@@ -27,7 +27,7 @@ Manual backups the entire DB instance.
 - Snapshots do not expire automatically(no retention period)
 
 
-### Maintainance
+### Maintenance
 
 - Operating system and DB patching can require taking the database offline
 - These tasks take place during a maintenance window

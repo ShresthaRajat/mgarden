@@ -6,9 +6,9 @@ date modified: Monday, July 10th 2023, 12:40:42 am
 ---
 #Azure #cloud #Kubernetes #microservices #managed-kubernetes-cluster
 
-AKS is a fully managed [Kubernetes](Microservice%20Architecture/Kubernetes/Kubernetes.md) container management service by Microsoft [Azure](Cloud%20Computing/Azure/Azure.md). Along with [Azure DevOps](DevOps/CICD/Azure%20DevOps.md) It offers a robust Serverless Continios Integration and Contious Deployment experience (CICD). 
+AKS is a fully managed [Kubernetes](Microservice%20Architecture/Kubernetes/Kubernetes.md) container management service by Microsoft [Azure](Cloud%20Computing/Azure/Azure.md). Along with [Azure DevOps](DevOps/CICD/Azure%20DevOps.md) It offers a robust Serverless Continuous Integration and Continuous Deployment experience (CICD). 
 
-In AKS the users will just need to pay for the nodes that are being used. Which means the other services such as the Azure managed Control pane is free AKSAKSof cost.
+In AKS the users will just need to pay for the nodes that are being used. Which means the other services such as the Azure managed control plane is free of cost.
 
 ## Control plane
 When you create an AKS cluster, a control plane is automatically created and configured. This control plane is provided at no cost as a managed Azure resource abstracted from the user. You only pay for the nodes attached to the AKS cluster. The control plane and its resources reside only on the region where you created the cluster.

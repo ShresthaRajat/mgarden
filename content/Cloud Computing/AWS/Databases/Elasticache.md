@@ -28,7 +28,7 @@ It can be used for caching
 ![](Attachments/Pasted%20image%2020230322230305.png)
 
 
-### Redis Cluster mode disable
+### Redis Cluster mode disabled
 Can add a replica or change nodetype.
 
 ![](Attachments/Pasted%20image%2020230322230438.png)

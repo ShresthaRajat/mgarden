@@ -131,7 +131,7 @@ az acr credential show --name myregistry.azurecr.io --query "passwords[0].value"
 ```
 
 
-## Msic commands:
+## Misc commands:
 ```bash
 # set context
 az aks get-credentials --resource-group test-nginx --name nginx-cluster
