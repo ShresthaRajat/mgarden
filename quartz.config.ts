@@ -67,6 +67,8 @@ const config: QuartzConfig = {
         },
         keepBackground: false,
       }),
+      // before OFM turns the hashtags into links
+      Plugin.LeadingTagLine(),
       Plugin.ObsidianFlavoredMarkdown({ enableInHtmlEmbed: false }),
       Plugin.GitHubFlavoredMarkdown(),
       Plugin.TableOfContents(),
