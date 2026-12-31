@@ -38,7 +38,6 @@ export const sharedPageComponents: SharedLayout = {
       LinkedIn: "https://linkedin.com/in/shrestharajat",
       GitHub: "https://github.com/ShresthaRajat",
       Credly: "https://www.credly.com/users/shrestharajat",
-      CV: "http://cv.shrestharajat.com/",
     },
   }),
 }
