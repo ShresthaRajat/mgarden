@@ -3,6 +3,7 @@ import { Repository } from "@napi-rs/simple-git"
 import { QuartzTransformerPlugin } from "../types"
 import path from "path"
 import { styleText } from "util"
+import { execFileSync } from "child_process"
 
 export interface Options {
   priority: ("frontmatter" | "git" | "filesystem")[]
@@ -37,6 +38,40 @@ function coerceDate(fp: string, d: any): Date {
   return invalidDate ? new Date() : dt
 }
 
+// Obsidian Linter writes e.g. "Monday, July 10th 2023, 12:40:08 am"; keep the day only
+function linterDate(d: unknown) {
+  if (typeof d !== "string") return d as MaybeDate
+  const match = d.match(/([A-Z][a-z]+) (\d{1,2})(?:st|nd|rd|th) (\d{4})/)
+  return match ? `${match[1]} ${match[2]}, ${match[3]}` : d
+}
+
+// The date of the commit that first added each file, following renames. Needs full history.
+function gitCreationDates(workdir: string): Map<string, string> {
+  const created = new Map<string, string>()
+  const log = execFileSync(
+    "git",
+    ["-c", "core.quotePath=false", "log", "--reverse", "-M", "--name-status", "--format=@%aI"],
+    { cwd: workdir, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
+  )
+
+  let date = ""
+  for (const line of log.split("\n")) {
+    if (line.startsWith("@")) {
+      date = line.slice(1)
+      continue
+    }
+
+    const [status, from, to] = line.split("\t")
+    if (status.startsWith("R")) {
+      created.set(to, created.get(from) ?? date)
+    } else if (status === "A" && !created.has(from)) {
+      created.set(from, date)
+    }
+  }
+
+  return created
+}
+
 type MaybeDate = undefined | string | number
 export const CreatedModifiedDate: QuartzTransformerPlugin<Partial<Options>> = (userOpts) => {
   const opts = { ...defaultOptions, ...userOpts }
@@ -47,10 +82,12 @@ export const CreatedModifiedDate: QuartzTransformerPlugin<Partial<Options>> = (u
         () => {
           let repo: Repository | undefined = undefined
           let repositoryWorkdir: string
+          let createdInGit = new Map<string, string>()
           if (opts.priority.includes("git")) {
             try {
               repo = Repository.discover(ctx.argv.directory)
               repositoryWorkdir = repo.workdir() ?? ctx.argv.directory
+              createdInGit = gitCreationDates(repositoryWorkdir)
             } catch (e) {
               console.log(
                 styleText(
@@ -74,12 +111,16 @@ export const CreatedModifiedDate: QuartzTransformerPlugin<Partial<Options>> = (u
                 created ||= st.birthtimeMs
                 modified ||= st.mtimeMs
               } else if (source === "frontmatter" && file.data.frontmatter) {
-                created ||= file.data.frontmatter.created as MaybeDate
+                const { frontmatter } = file.data
+                created ||= linterDate(
+                  frontmatter.created ?? frontmatter.date ?? frontmatter["date created"],
+                )
                 modified ||= file.data.frontmatter.modified as MaybeDate
                 published ||= file.data.frontmatter.published as MaybeDate
               } else if (source === "git" && repo) {
                 try {
                   const relativePath = path.relative(repositoryWorkdir, fullFp)
+                  created ||= createdInGit.get(relativePath)
                   modified ||= await repo.getFileLatestModifiedDateAsync(relativePath)
                 } catch {
                   console.log(

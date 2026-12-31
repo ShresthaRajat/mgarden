@@ -16,7 +16,8 @@ const config: QuartzConfig = {
     locale: "en-US",
     baseUrl: "blog.shrestharajat.com",
     ignorePatterns: ["private", "templates", ".obsidian", "TODO.md"],
-    defaultDateType: "modified",
+    // when the note was written; bulk edits change every "modified" date
+    defaultDateType: "created",
     theme: {
       fontOrigin: "googleFonts",
       cdnCaching: true,

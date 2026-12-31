@@ -3,6 +3,7 @@ import { QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import readingTime from "reading-time"
 import { classNames } from "../util/lang"
 import { i18n } from "../i18n"
+import { isFolderPath } from "../util/path"
 import { JSX } from "preact"
 import style from "./styles/contentMeta.scss"
 
@@ -29,7 +30,8 @@ export default ((opts?: Partial<ContentMetaOptions>) => {
     if (text) {
       const segments: (string | JSX.Element)[] = []
 
-      if (fileData.dates) {
+      // folder pages are indexes, so their own date says nothing about the notes in them
+      if (fileData.dates && !isFolderPath(fileData.slug!)) {
         segments.push(<Date date={getDate(cfg, fileData)!} locale={cfg.locale} />)
       }
 
