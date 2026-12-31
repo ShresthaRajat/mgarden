@@ -1,17 +1,21 @@
-# Quartz v4
+# mgarden
 
-> “[One] who works with the door open gets all kinds of interruptions, but [they] also occasionally gets clues as to what the world is and what might be important.” — Richard Hamming
+My digital garden: linked notes on cloud, security, DevOps and adjacent topics. Some are seedlings,
+some are evergreen. Read it at [blog.shrestharajat.com](https://blog.shrestharajat.com).
 
-Quartz is a set of tools that helps you publish your [digital garden](https://jzhao.xyz/posts/networked-thought) and notes as a website for free.
+Built with [Quartz 4](https://quartz.jzhao.xyz/) by [jackyzha0](https://github.com/jackyzha0/quartz),
+released under the MIT licence ([LICENSE.txt](LICENSE.txt)). Notes live in `content/`.
 
-🔗 Read the documentation and get started: https://quartz.jzhao.xyz/
+## Preview locally
 
-[Join the Discord Community](https://discord.gg/cRFFHYye7t)
+Needs Node 22.
 
-## Sponsors
+```bash
+npm ci
+npx quartz build --serve
+```
 
-<p align="center">
-  <a href="https://github.com/sponsors/jackyzha0">
-    <img src="https://cdn.jsdelivr.net/gh/jackyzha0/jackyzha0/sponsorkit/sponsors.svg" />
-  </a>
-</p>
+## Deployment
+
+Each push to `master` runs `.github/workflows/deploy.yml`: it installs dependencies, builds the site with
+`npx quartz build`, writes the `blog.shrestharajat.com` CNAME and publishes to GitHub Pages.
