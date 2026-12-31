@@ -86,6 +86,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     showTags,
     focusOnHover,
     enableRadial,
+    fit,
   } = JSON.parse(graph.dataset["cfg"]!) as D3Config
 
   const data: Map<SimpleSlug, ContentDetails> = new Map(
@@ -189,6 +190,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     "--graph-slate",
     "--graph-mauve",
     "--graph-stone",
+    "--graph-current",
   ] as const
   const computedStyleMap = cssVars.reduce(
     (acc, key) => {
@@ -205,43 +207,41 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
   const slate = computedStyleMap["--graph-slate"]
   const mauve = computedStyleMap["--graph-mauve"]
   const stone = computedStyleMap["--graph-stone"]
-  const palette = [sand, clay, olive, slate, mauve, stone]
 
-  // known tag families keep one colour so the graph is a visual key for the garden
+  // tag families keep one colour each, keyed by components/GraphLegend.tsx
   const families: [string, string[]][] = [
-    [sand, ["aws", "aws-cdk", "serverless", "devops", "ci-cd", "ci/cd"]],
-    [slate, ["azure", "microsoft", "aks", "kubernetes", "k8s", "helm"]],
+    [sand, ["aws", "aws-cdk", "serverless", "devops", "ci-cd", "ci/cd", "cicd"]],
+    [slate, ["azure", "microsoft", "aks", "kubernetes", "k8s", "helm", "docker", "containers"]],
     [mauve, ["iac", "terraform", "tfc", "packer", "vault", "consul", "nomad", "hashicorp"]],
-    [clay, ["security", "cyber-security", "cyber-operations", "encryption"]],
-    [olive, ["networking", "gitops", "source-control", "git"]],
-    [stone, ["data-engineering", "data-lake", "observability", "monitoring", "logging"]],
+    [clay, ["security", "cyber-security", "cyber-operations", "encryption", "waf"]],
+    [olive, ["networking", "dns", "ssl", "cloudflare", "gitops", "source-control", "git"]],
+    [
+      stone,
+      [
+        "data-engineering",
+        "data-lake",
+        "data",
+        "bigdata",
+        "database",
+        "data-warehouse",
+        "observability",
+        "monitoring",
+        "logging",
+      ],
+    ],
   ]
   const tagColors = new Map(families.flatMap(([c, tags]) => tags.map((t) => [t, c] as const)))
 
-  // FNV-1a hash → palette fallback for tags not in a family
-  const hashColor = (s: string) => {
-    let hash = 2166136261
-    for (let i = 0; i < s.length; i++) {
-      hash ^= s.charCodeAt(i)
-      hash = Math.imul(hash, 16777619) >>> 0
-    }
-    return palette[hash % palette.length]
-  }
-
-  // Walk tags in order — first known family wins, else hash the first tag.
-  // Skip meta-tags that shouldn't drive color (index, claude-curated, home).
-  const ignoredTags = new Set(["index", "claude-curated", "home"])
+  // first known family wins; anything else is "Other" in the legend
   const colorFromTags = (tags: string[]) => {
-    const real = tags.map((t) => t.toLowerCase()).filter((t) => !ignoredTags.has(t))
-    const known = real.find((t) => tagColors.has(t))
-    if (known) return tagColors.get(known)!
-    return real.length > 0 ? hashColor(real[0]) : null
+    const known = tags.map((t) => t.toLowerCase()).find((t) => tagColors.has(t))
+    return known ? tagColors.get(known)! : null
   }
 
   const color = (d: NodeData) => {
     const isCurrent = d.id === slug
     if (isCurrent) {
-      return computedStyleMap["--secondary"]
+      return computedStyleMap["--graph-current"]
     }
     if (d.id.startsWith("tags/")) {
       return computedStyleMap["--tertiary"]
@@ -498,6 +498,9 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
   }
 
   let currentTransform = zoomIdentity
+  // set once the reader drags or zooms, after which the view is theirs
+  let userMoved = false
+  const zoomBehaviour = zoom<HTMLCanvasElement, NodeData>()
   if (enableDrag) {
     select<HTMLCanvasElement, NodeData | undefined>(app.canvas).call(
       drag<HTMLCanvasElement, NodeData | undefined>()
@@ -515,6 +518,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
           }
           dragStartTime = Date.now()
           dragging = true
+          userMoved = true
         })
         .on("drag", function dragged(event) {
           const initPos = event.subject.__initialDragPos
@@ -546,13 +550,14 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
 
   if (enableZoom) {
     select<HTMLCanvasElement, NodeData>(app.canvas).call(
-      zoom<HTMLCanvasElement, NodeData>()
+      zoomBehaviour
         .extent([
           [0, 0],
           [width, height],
         ])
-        .scaleExtent([0.25, 4])
-        .on("zoom", ({ transform }) => {
+        .scaleExtent([fit ? 0.1 : 0.25, 4])
+        .on("zoom", ({ transform, sourceEvent }) => {
+          if (sourceEvent) userMoved = true
           currentTransform = transform
           stage.scale.set(transform.k, transform.k)
           stage.position.set(transform.x, transform.y)
@@ -568,6 +573,32 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
             }
           }
         }),
+    )
+  }
+
+  // scale and centre the stage so that the outermost nodes sit just inside the canvas
+  function fitToBounds() {
+    let [minX, minY, maxX, maxY] = [Infinity, Infinity, -Infinity, -Infinity]
+    for (const { simulationData: n } of nodeRenderData) {
+      if (n.x === undefined || n.y === undefined) continue
+      const r = nodeRadius(n)
+      minX = Math.min(minX, n.x - r)
+      minY = Math.min(minY, n.y - r)
+      maxX = Math.max(maxX, n.x + r)
+      maxY = Math.max(maxY, n.y + r)
+    }
+    if (minX > maxX) return
+
+    const pad = 16
+    const k = Math.min((width - 2 * pad) / (maxX - minX), (height - 2 * pad) / (maxY - minY), 2)
+    const x = width / 2 - k * (width / 2 + (minX + maxX) / 2)
+    const y = height / 2 - k * (height / 2 + (minY + maxY) / 2)
+    const t = currentTransform
+    // leave a settled view alone, so that hover labels are not reset on every frame
+    if (Math.abs(k - t.k) < 0.002 && Math.abs(x - t.x) < 0.5 && Math.abs(y - t.y) < 0.5) return
+    select<HTMLCanvasElement, NodeData>(app.canvas).call(
+      zoomBehaviour.transform,
+      zoomIdentity.translate(x, y).scale(k),
     )
   }
 
@@ -591,6 +622,8 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
         .lineTo(linkData.target.x! + width / 2, linkData.target.y! + height / 2)
         .stroke({ alpha: l.alpha, width: 1, color: l.color })
     }
+
+    if (fit && enableZoom && !userMoved) fitToBounds()
 
     tweens.forEach((t) => t.update(time))
     app.renderer.render(stage)

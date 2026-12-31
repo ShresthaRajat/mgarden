@@ -11,7 +11,8 @@ const HomeGraph = Component.Graph({
     drag: true,
     zoom: true,
     depth: -1, // show every node — the whole sprawl
-    scale: 0.9, // slightly zoomed out so the full graph fits
+    scale: 0.9, // label size
+    fit: true, // zoom so that no node is cut off, on any screen width
     repelForce: 0.5,
     centerForce: 0.2, // weaker center pull → nodes don't clump
     linkDistance: 30,
@@ -58,6 +59,10 @@ export const defaultContentPageLayout: PageLayout = {
     // The home-page hero graph — shows on / only, takes over the page
     Component.ConditionalRender({
       component: HomeGraph,
+      condition: isIndex,
+    }),
+    Component.ConditionalRender({
+      component: Component.GraphLegend(),
       condition: isIndex,
     }),
   ],

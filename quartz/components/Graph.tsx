@@ -19,6 +19,8 @@ export interface D3Config {
   showTags: boolean
   focusOnHover?: boolean
   enableRadial?: boolean
+  /** keep every node in view until the reader zooms or drags */
+  fit?: boolean
 }
 
 interface GraphOptions {

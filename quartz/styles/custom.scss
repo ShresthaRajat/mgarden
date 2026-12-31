@@ -9,6 +9,7 @@
 
 // Graph node colours (read by components/scripts/graph.inline.ts).
 :root {
+  --graph-current: #8e1522; // the portfolio's --accent, in both themes
   --graph-sand: #9a7b3f;
   --graph-clay: #a0603f;
   --graph-olive: #66724d;
