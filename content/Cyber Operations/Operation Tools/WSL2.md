@@ -1,4 +1,5 @@
 ---
+draft: true
 tags: [linux, windows, containers]
 title: WSL 2
 aliases: [WSL 2]

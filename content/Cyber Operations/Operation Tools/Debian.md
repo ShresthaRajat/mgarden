@@ -1,4 +1,5 @@
 ---
+draft: true
 tags: [os]
 title: Debian
 date created: Monday, July 10th 2023, 12:40:08 am
