@@ -6,7 +6,7 @@ date modified: 2026-04-29
 ---
 #cyber-security #identity #oauth #claude-curated
 
-The `redirect_uri` parameter in [[OAuth]] 2.0 tells the authorisation server where to send the user back after authentication, carrying an authorisation code or token. It is one of the most security-critical parameters in the protocol, and at scale it becomes one of the most operationally painful. See also [[callback URL]] and [[redirect URI]].
+The `redirect_uri` parameter in OAuth 2.0 tells the authorisation server where to send the user back after authentication, carrying an authorisation code or token. It is one of the most security-critical parameters in the protocol, and at scale it becomes one of the most operationally painful. See also callback URL and redirect URI.
 
 ## Why exact match
 
@@ -25,10 +25,10 @@ For SaaS apps where each customer runs on their own custom domain, redirect URI 
 
 - Every customer domain needs its own registered URI per IdP
 - Every environment (dev, staging, prod) multiplies that count
-- Every IdP integration ([[Google Workspace|Google]], [[Microsoft Entra ID|Microsoft Entra]], [[Okta]], generic [[SAML]]/[[OIDC]]) is a separate registration
+- Every IdP integration (Google, [[AAD|Microsoft Entra]], Okta, generic SAML/OIDC) is a separate registration
 - The URL list scales as `tenants × environments × IdPs`, easily hundreds or thousands of entries
 
-IdPs vary on caps: Google historically allowed around 100 redirect URIs per OAuth client; Microsoft Entra has its own tier-dependent limits; Okta limits per app. Hitting the cap forces architectural changes, not just config edits. Other IdPs to consider include [[Auth0]], [[Keycloak]], [[Ping Identity]], and [[OneLogin]].
+IdPs vary on caps: Google historically allowed around 100 redirect URIs per OAuth client; Microsoft Entra has its own tier-dependent limits; Okta limits per app. Hitting the cap forces architectural changes, not just config edits. Other IdPs to consider include Auth0, Keycloak, Ping Identity, and OneLogin.
 
 ## Patterns to manage scale
 
@@ -59,14 +59,14 @@ In practice, mature multi-tenant SaaS often runs Pattern A as the default and of
 
 OAuth distinguishes:
 
-- **Confidential clients** — server-side apps that can store a client secret safely. Use the authorisation code flow with client secret. See [[Secrets Manager]] for secure storage.
-- **Public clients** — mobile apps, single-page apps, native desktop apps. Cannot keep a secret because the binary is distributed. Use the authorisation code flow with **[[PKCE]]** (Proof Key for Code Exchange, RFC 7636).
+- **Confidential clients** — server-side apps that can store a client secret safely. Use the authorisation code flow with client secret. See Secrets Manager for secure storage.
+- **Public clients** — mobile apps, single-page apps, native desktop apps. Cannot keep a secret because the binary is distributed. Use the authorisation code flow with **PKCE** (Proof Key for Code Exchange, RFC 7636).
 
 PKCE adds a `code_verifier` (random string) and `code_challenge` (its SHA-256 [[Hashing|hash]]) to the flow. The client sends the challenge with the auth request and the verifier with the token request. The auth server checks they match. This binds the code to the original requester even without a client secret. PKCE is now recommended for confidential clients too.
 
 ## State parameter
 
-The `state` parameter in the auth request is a [[CSRF]] defence. The client generates a random value, stores it in the user's session, and includes it in the auth request. The auth server echoes it back on the redirect. The client must validate that the returned `state` matches what it stored.
+The `state` parameter in the auth request is a CSRF defence. The client generates a random value, stores it in the user's session, and includes it in the auth request. The auth server echoes it back on the redirect. The client must validate that the returned `state` matches what it stored.
 
 Without `state` validation, an attacker can trick a victim into completing a flow that authorises the attacker's account on the victim's browser — or vice versa. State validation is mandatory; treat its absence as a bug.
 
@@ -83,7 +83,7 @@ Once tokens land in the browser, where they live matters:
 | `sessionStorage` | Cleared on tab close. | Same XSS exposure as `localStorage`. |
 | In-memory only | No persistence to disk, gone on reload. | Requires re-auth on every page reload. |
 
-For browser apps, the prevailing recommendation is **HttpOnly cookies** for session tokens, with the backend handling token storage and refresh. SPAs that must hold tokens client-side should at minimum use short [[access token]] lifetimes and rely on refresh via silent iframe or backend-for-frontend. Pair with [[Cloudflare WAF]] and [[Cloudflare for SaaS]] for edge protection.
+For browser apps, the prevailing recommendation is **HttpOnly cookies** for session tokens, with the backend handling token storage and refresh. SPAs that must hold tokens client-side should at minimum use short access token lifetimes and rely on refresh via silent iframe or backend-for-frontend. Pair with [[Cloud Computing/Cloudflare/Cloudflare WAF|Cloudflare WAF]] and [[Cloudflare for SaaS]] for edge protection.
 
 ## Open redirect adjacent risks
 
@@ -99,8 +99,8 @@ Even with strict `redirect_uri` validation, related parameters can be abused:
 - [[Least Privileges]]
 - [[SCIM]]
 - [[Azure AD SSO Patterns]]
-- [[DNS]]
-- [[CNAME]]
+- [[Networking/DNS|DNS]]
+- CNAME
 - [[Pentest Setup Patterns]]
 - [[Vulnerability]]
 

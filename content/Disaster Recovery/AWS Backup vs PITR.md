@@ -60,7 +60,7 @@ Restores create a new instance/table — you cannot PITR in place. Plan for the 
 Native snapshots (RDS automated/manual snapshots, EBS snapshots) are per-service. AWS Backup is a wrapper that calls the same underlying APIs but adds:
 
 - Unified policy and reporting across services.
-- Centralised vault with KMS, [[IAM]], and resource policies.
+- Centralised vault with KMS, [[Cloud Computing/AWS/Security & Identity/IAM|IAM]], and resource policies.
 - Vault Lock for immutability.
 - Cross-account copy without custom orchestration.
 
@@ -87,7 +87,7 @@ Without vault lock, an attacker (or careless engineer) with sufficient IAM can d
 - Putting backup vaults in the same account as the workload. A compromised account compromises the backups.
 - Forgetting that IAM roles for backup operations need permissions in the target account; cross-account requires vault and KMS resource policies that allow the source account.
 - Vault lock surprise — discovering compliance-mode lock cannot be reversed when the retention is misconfigured.
-- Assuming AWS Backup covers something it doesn't (e.g. [[SSM Parameter Store]], [[Secrets Manager]] values — not in scope; need separate backup).
+- Assuming AWS Backup covers something it doesn't (e.g. SSM Parameter Store, Secrets Manager values — not in scope; need separate backup).
 
 ## See also
 

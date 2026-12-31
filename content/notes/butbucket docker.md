@@ -5,7 +5,7 @@ date created: Monday, July 10th 2023, 12:40:08 am
 date modified: Monday, July 10th 2023, 12:40:39 am
 ---
 
-[Bitbucket](DevOps/SCR/Bitbucket.md) ([[SCR]])
+[Bitbucket](DevOps/SCR/Bitbucket.md) (SCR)
 
 Found 2 different weakness:
 weak processer

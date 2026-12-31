@@ -9,8 +9,8 @@ date modified: Monday, July 10th 2023, 12:40:42 am
 [Cloud Security](Cyber%20Security/Cloud%20Security/Cloud%20Security.md)
 [Standards](Cyber%20Security/Standards.md)
 
-[Digital Forensics](Digital%20Forensics)
-[Information Security](Information%20Security)
+Digital Forensics
+Information Security
 [Threat Assessment](Threat%20Assessment)
 
 

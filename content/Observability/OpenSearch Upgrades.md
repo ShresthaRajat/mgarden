@@ -6,7 +6,7 @@ date modified: 2026-04-29
 ---
 #observability #aws #opensearch #claude-curated
 
-[[OpenSearch]] is the Apache 2.0 fork of [[Elasticsearch]] maintained by AWS and the wider community since the 2021 license change. Version upgrades — moving a domain from one minor or major version to the next — are routine but carry real risk: shard format changes, mapping deprecations, client incompatibility. The upgrade path differs sharply between AWS managed OpenSearch Service and self-managed clusters on [[EC2]].
+OpenSearch is the Apache 2.0 fork of Elasticsearch maintained by AWS and the wider community since the 2021 license change. Version upgrades — moving a domain from one minor or major version to the next — are routine but carry real risk: shard format changes, mapping deprecations, client incompatibility. The upgrade path differs sharply between AWS managed OpenSearch Service and self-managed clusters on [[EC2]].
 
 ## AWS managed OpenSearch Service
 
@@ -74,7 +74,7 @@ Blue/green is "near-zero" downtime, not zero:
 
 ## Self-managed OpenSearch on EC2
 
-Running OpenSearch yourself on EC2 (or Kubernetes) means doing the upgrade by hand and managing your own [[telemetry]]. The standard pattern is a **rolling restart upgrade**:
+Running OpenSearch yourself on EC2 (or Kubernetes) means doing the upgrade by hand and managing your own telemetry. The standard pattern is a **rolling restart upgrade**:
 
 1. Disable shard allocation: `PUT _cluster/settings { "persistent": { "cluster.routing.allocation.enable": "primaries" } }`.
 2. Stop the OpenSearch process on one node.
@@ -83,17 +83,17 @@ Running OpenSearch yourself on EC2 (or Kubernetes) means doing the upgrade by ha
 5. Re-enable allocation, wait for green status.
 6. Repeat on the next node until the whole cluster is on the new version.
 
-This works but is slow, error-prone, and does not skip versions. You walk the cluster through every minor release in turn. The upside is full control — you decide when to upgrade plugins, when to reindex, what node sizes to use during transit. Surrounding tooling such as [[Logstash]], [[Kibana]], [[OpenSearch Dashboards]], and [[Grafana]] should be version-checked as part of the same change.
+This works but is slow, error-prone, and does not skip versions. You walk the cluster through every minor release in turn. The upside is full control — you decide when to upgrade plugins, when to reindex, what node sizes to use during transit. Surrounding tooling such as Logstash, Kibana, OpenSearch Dashboards, and Grafana should be version-checked as part of the same change.
 
 ## Rollback
 
-Managed OpenSearch does not offer a true "rollback" button. If something breaks after upgrade you restore the pre-upgrade snapshot to a fresh domain on the old version and re-point clients. This is why the manual pre-upgrade snapshot matters — automated snapshots may already have rolled past the boundary. Treat upgrade rollback as a [[Disaster Recovery Concept]] exercise: test it, rehearse it, and align the snapshot retention with your [[RTO]] expectation.
+Managed OpenSearch does not offer a true "rollback" button. If something breaks after upgrade you restore the pre-upgrade snapshot to a fresh domain on the old version and re-point clients. This is why the manual pre-upgrade snapshot matters — automated snapshots may already have rolled past the boundary. Treat upgrade rollback as a [[Disaster Recovery Concept]] exercise: test it, rehearse it, and align the snapshot retention with your [[RPO and RTO|RTO]] expectation.
 
 ## See also
 
-- [[Elasticsearch]]
-- [[Logging Pipelines]]
-- [[observability]]
+- Elasticsearch
+- Logging Pipelines
+- observability
 - [[IaC]]
 - [[CloudWatch Alarms SLO Driven]]
 - [[CloudTrail Auditing]]

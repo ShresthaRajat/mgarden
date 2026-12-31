@@ -15,7 +15,7 @@ NFS is a type of [protocol](https://www.promax.com/blog/deciding-on-san-vs-nas-
 
 ![](Attachments/Pasted%20image%2020230308232234.png)
 
-There are also other protocols like [Samba](Samba) in windows that is quite popular as well. 
+There are also other protocols like Samba in windows that is quite popular as well. 
 
 ![](Attachments/Pasted%20image%2020230308231300.png)
 

@@ -50,7 +50,7 @@ You can enable [Encryption](Cyber%20Security/Cryptography/Encryption.md) on the 
 ![Pasted image 20220723224133](Attachments/Pasted%20image%2020220723224133.png)
 
 ### EBS Operations Summary
-A EBS volume could be recreated through a snapshot. An [Snapshot](Snapshot) is alco created while you create a [AMI](Cloud%20Computing/AWS/Compute/AMI.md). You can also create a AMI from a snapshot. It is discussed in detail on the slides.
+A EBS volume could be recreated through a snapshot. An Snapshot is alco created while you create a [AMI](Cloud%20Computing/AWS/Compute/AMI.md). You can also create a AMI from a snapshot. It is discussed in detail on the slides.
 
 ![](Attachments/Pasted%20image%2020230308224012.png)
 

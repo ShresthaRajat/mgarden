@@ -6,13 +6,13 @@ date modified: 2026-04-29
 ---
 #cloud #IaC #terraform #modules #claude-curated
 
-A [[Terraform]] [[modules|module]] is a directory of `.tf` files that can be called from another configuration. Modules are how Terraform reuses infrastructure shapes — a VPC pattern, an [[AWS Lambda|Lambda]] + [[API Gateway]] combo, a standardised [[Databases|database]] setup. Composition is how those modules fit together; Terraform deliberately has no inheritance, so the only structural tool is wiring outputs into inputs.
+A [[Terraform]] module is a directory of `.tf` files that can be called from another configuration. Modules are how Terraform reuses infrastructure shapes — a VPC pattern, an [[AWS Lambda|Lambda]] + [[Cloud Computing/AWS/Application Integration/API Gateway|API Gateway]] combo, a standardised [[Databases|database]] setup. Composition is how those modules fit together; Terraform deliberately has no inheritance, so the only structural tool is wiring outputs into inputs.
 
 ## Module types
 
 | Type | Description |
 |---|---|
-| Root module | The directory you run `terraform apply` in. Has its own backend, owns [[state file|state]]. Never called from elsewhere. |
+| Root module | The directory you run `terraform apply` in. Has its own backend, owns state. Never called from elsewhere. |
 | Shared / reusable module | A directory of resources designed to be called from multiple root modules. Lives in your repo or a separate one. |
 | Registry module | A versioned, published module — public Terraform Registry, a private TFC registry, or an org-internal one. |
 
@@ -145,7 +145,7 @@ Forcing inheritance via clever Terraform tricks (dynamic blocks driven by huge v
 - [[Terraform]]
 - [[Terraform Cloud Workspaces]]
 - [[Terragrunt]]
-- [[CI/CD for Terraform]]
+- [[CI CD for Terraform|CI/CD for Terraform]]
 
 ## References
 

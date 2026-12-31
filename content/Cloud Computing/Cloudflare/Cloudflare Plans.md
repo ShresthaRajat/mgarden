@@ -65,7 +65,7 @@ Replaces and supersedes Page Rules. Available on all plans, but rule limits and 
 | Sensitive Data Detection | No | No | No | Yes |
 | Payload logging | No | No | Limited | Yes |
 
-See [[Cloudflare WAF]] for engine details. [[OWASP]] CRS is the foundation of the managed ruleset on Pro+.
+See [[Cloud Computing/Cloudflare/Cloudflare WAF|Cloudflare WAF]] for engine details. [[OWASP]] CRS is the foundation of the managed ruleset on Pro+.
 
 ### Image Resizing / Cloudflare Images
 
@@ -96,11 +96,11 @@ The SaaS feature is enabled per-zone, and per-hostname pricing applies above inc
 | Cloudflare Access (zero-trust SSO) | Free tier (50 users), Enterprise for advanced |
 | Argo Smart Routing | Add-on, any plan |
 | Load Balancing | Add-on, any plan |
-| [[Logpush]] to [[S3]]/R2/Splunk | Enterprise |
+| Logpush to [[S3]]/R2/Splunk | Enterprise |
 | Bot Management (advanced) | Enterprise |
 | Account Takeover Protection | Enterprise |
 | HTTP/3 | All plans |
-| [[TLS]] 1.3 | All plans |
+| TLS 1.3 | All plans |
 
 ## When Each Plan is Justified
 
@@ -112,7 +112,7 @@ The SaaS feature is enabled per-zone, and per-hostname pricing applies above inc
 ## See also
 
 - [[Cloudflare for SaaS]]
-- [[Cloudflare WAF]]
+- [[Cloud Computing/Cloudflare/Cloudflare WAF|Cloudflare WAF]]
 - [[Monitoring Cloudflare Security Events]]
 - [[Cloudflare Terraform Provider Pitfalls]]
 - [[OWASP]]

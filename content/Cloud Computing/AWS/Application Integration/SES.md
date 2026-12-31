@@ -8,7 +8,7 @@ date modified: Monday, July 10th 2023, 12:40:43 am
 ---
 #aws #cloud 
 
-Amazon SES is a cloud email service provider in [AWS](Cloud%20Computing/AWS/AWS.md) for delivering high volume email campaigns to hundreds of billions of emails per year without any [SMTP](SMTP) server. 
+Amazon SES is a cloud email service provider in [AWS](Cloud%20Computing/AWS/AWS.md) for delivering high volume email campaigns to hundreds of billions of emails per year without any SMTP server. 
 
 
 • Supports owned, dedicated, or shared IP addresses

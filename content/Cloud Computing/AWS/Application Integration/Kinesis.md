@@ -51,7 +51,7 @@ Uses Shards, retains data, and requires Consumers.
 It can be used to load data directly into destinations like:
 [S3](Cloud%20Computing/AWS/Storage/S3.md) 
 [Redshift](Cloud%20Computing/AWS/Databases/Redshift.md)
-[Elastic Search](Elastic%20Search)
+Elastic Search
 etc
 
   ![Pasted image 20220724152311](Attachments/Pasted%20image%2020220724152311.png)

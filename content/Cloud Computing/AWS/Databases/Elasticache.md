@@ -8,7 +8,7 @@ date modified: Monday, July 10th 2023, 12:40:43 am
 ---
 #aws #cloud #databases 
 
-A fully managed [AWS](Cloud%20Computing/AWS/AWS.md) Implementation of [Redis](Redis) and [Memcached](Memcached). It is a key/value store which is In-memory for high performance reads and low latency. It is usually put infront of a database like [RDS](Cloud%20Computing/AWS/Databases/RDS.md) and [DynamoDB](Cloud%20Computing/AWS/Databases/DynamoDB.md) To increase read speeds.
+A fully managed [AWS](Cloud%20Computing/AWS/AWS.md) Implementation of Redis and Memcached. It is a key/value store which is In-memory for high performance reads and low latency. It is usually put infront of a database like [RDS](Cloud%20Computing/AWS/Databases/RDS.md) and [DynamoDB](Cloud%20Computing/AWS/Databases/DynamoDB.md) To increase read speeds.
 
 It can be used for caching
 • Data that is same for a long time and frequently accessed

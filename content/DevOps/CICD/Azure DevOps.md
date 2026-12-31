@@ -13,7 +13,7 @@ date modified: Monday, July 10th 2023, 12:40:42 am
 Configuring processes and communications
 	Configure activity traceability 
 Design and implement source control
-Design and implement build and release pipelines 45% ([[CICD]])
+Design and implement build and release pipelines 45% (CICD)
 
 	
 Develop a security and compliance plan

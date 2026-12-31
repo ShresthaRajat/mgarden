@@ -6,7 +6,7 @@ date modified: 2026-04-29
 ---
 #cloud #IaC #terraform #tfc #claude-curated
 
-Terraform Cloud (TFC) is HashiCorp's managed SaaS for running [[Terraform]] — remote state, run pipelines, policy enforcement, a web UI. [[workspaces|Workspaces]] are the primary unit of isolation: one workspace owns one [[state file]], one set of variables, and one execution context.
+Terraform Cloud (TFC) is HashiCorp's managed SaaS for running [[Terraform]] — remote state, run pipelines, policy enforcement, a web UI. Workspaces are the primary unit of isolation: one workspace owns one state file, one set of variables, and one execution context.
 
 ## Concepts
 
@@ -69,9 +69,9 @@ A frequent gotcha: marking a set variable as sensitive means you cannot inspect 
 | Dimension | Terraform Cloud | Terragrunt |
 |---|---|---|
 | State storage | Managed by TFC | You configure ([[S3]]+[[DynamoDB]], GCS, etc.) — but Terragrunt generates the backend block per module so each has its own state |
-| DRY mechanism | Variable sets, shared [[modules]] | HCL inheritance via `include` and `terragrunt.hcl` files |
+| DRY mechanism | Variable sets, shared modules | HCL inheritance via `include` and `terragrunt.hcl` files |
 | Run orchestration | TFC pipelines + VCS triggers | CLI only — `terragrunt run-all plan` walks the dependency tree |
-| Policy / governance | [[Sentinel]] or [[OPA]], [[drift detection]] (paid) | None built in; bring your own ([[Atlantis]], OPA, custom) |
+| Policy / governance | Sentinel or OPA, drift detection (paid) | None built in; bring your own (Atlantis, OPA, custom) |
 | Cost | Per-resource pricing, can be steep at scale | Free, open source |
 | Coupling | Tied to HashiCorp's SaaS | Cloud-agnostic, self-hosted |
 
@@ -92,7 +92,7 @@ Trade-offs:
 
 - TFC bundles state, locking, history, and run UI. S3+DynamoDB is just storage and locking — you still need a CI system to run Terraform.
 - Recovery is easier with TFC (state versions are first-class in the UI). With S3 you rely on bucket versioning and have to download and restore manually.
-- Audit trail is built into TFC; with S3+DynamoDB you stitch together [[CloudTrail Auditing|CloudTrail]] and [[CI/CD]] logs.
+- Audit trail is built into TFC; with S3+DynamoDB you stitch together [[CloudTrail Auditing|CloudTrail]] and CI/CD logs.
 - Cost: S3+DynamoDB is pennies per workspace per month; TFC scales per managed resource and gets expensive past a few thousand resources.
 
 A common path is to start with S3+DynamoDB for the early team, then migrate to TFC when run orchestration and policy become bottlenecks.
@@ -103,7 +103,7 @@ A common path is to start with S3+DynamoDB for the early team, then migrate to T
 - [[Terragrunt]]
 - [[Terraform CLI with Cloud Hybrid]]
 - [[Terraform Cloud Pitfalls]]
-- [[CI/CD for Terraform]]
+- [[CI CD for Terraform|CI/CD for Terraform]]
 
 ## References
 

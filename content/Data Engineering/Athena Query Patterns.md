@@ -6,7 +6,7 @@ date modified: 2026-04-29
 ---
 #data #aws #sql #claude-curated
 
-Amazon [[Athena]] is a serverless query engine that runs [[SQL]] directly against files on [[S3]]. Under the hood it's [[Trino]] (formerly [[Presto]]). No cluster to manage, pay per query.
+Amazon [[Athena]] is a serverless query engine that runs [[SQL]] directly against files on [[S3]]. Under the hood it's Trino (formerly Presto). No cluster to manage, pay per query.
 
 ## How Athena reads S3
 
@@ -14,7 +14,7 @@ Athena uses the [Glue Data Catalog](AWS%20Glue%20Jobs.md) to know what tables ex
 
 1. Resolves `events` to an S3 prefix in the catalog.
 2. Lists files matching the partition predicate.
-3. Reads only those files (and only the columns selected, if [[Parquet]]).
+3. Reads only those files (and only the columns selected, if Parquet).
 4. Returns results.
 
 Athena never copies the data — query happens against S3 in place. That's the whole pitch: no ingestion step, point at the bucket and query.
@@ -25,8 +25,8 @@ Pricing is **bytes scanned**, billed per query (or via Capacity Reservations for
 
 Cost optimisation = reduce bytes scanned. Three levers:
 
-1. **[[partitioning|Partitioning]]** — query reads only matching prefixes
-2. **[[columnar storage|Columnar formats]]** (Parquet, [[ORC]]) — query reads only selected columns
+1. **Partitioning** — query reads only matching prefixes
+2. **Columnar formats** (Parquet, ORC) — query reads only selected columns
 3. **Compression** (Snappy, Zstd) — fewer bytes per row to scan
 
 A naive CSV scan of a 1TB table costs $5 per query. The same data in Parquet, partitioned by date, with the right `WHERE` clause might scan 5 GB → $0.025.
@@ -69,7 +69,7 @@ Use cases: convert format (CSV → Parquet), repartition, pre-aggregate. Cheaper
 
 ## Iceberg tables
 
-Athena supports [[Apache Iceberg]] — a table format that adds [[ACID]] transactions, [[schema evolution]], time travel, and `DELETE`/`UPDATE` to data lake tables. For mutable data ([[GDPR]] deletes, slowly-changing dimensions), Iceberg removes the "data lakes are append-only" pain.
+Athena supports Apache Iceberg — a table format that adds [[ACID]] transactions, schema evolution, time travel, and `DELETE`/`UPDATE` to data lake tables. For mutable data ([[GDPR]] deletes, slowly-changing dimensions), Iceberg removes the "data lakes are append-only" pain.
 
 ```sql
 CREATE TABLE events_iceberg (...)

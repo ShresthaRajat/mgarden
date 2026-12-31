@@ -10,13 +10,13 @@ date modified: 2026-04-29
 
 ## Cost scales with resources
 
-Pricing is per managed resource per month. The "managed resource" count includes everything in [[state file|state]], not just the things you'd intuitively call expensive — every [[IAM]] role, every security group rule, every [[DNS]] record counts. A reasonable medium-size estate (one or two thousand resources, a handful of envs) is a few hundred dollars a month. A large one (tens of thousands of resources, dozens of envs) is well into five figures monthly, with reports of $5K+ at large shops being common.
+Pricing is per managed resource per month. The "managed resource" count includes everything in state, not just the things you'd intuitively call expensive — every [[Cloud Computing/AWS/Security & Identity/IAM|IAM]] role, every security group rule, every [[Networking/DNS|DNS]] record counts. A reasonable medium-size estate (one or two thousand resources, a handful of envs) is a few hundred dollars a month. A large one (tens of thousands of resources, dozens of envs) is well into five figures monthly, with reports of $5K+ at large shops being common.
 
 Mitigations:
 
-- Be deliberate about which resources are in TF and which can stay outside. Don't import every DNS record if [[Route 53]] is fine to manage outside TF.
-- Consider [[Atlantis]] or DIY for low-traffic envs and TFC only for prod. See [[CI CD for Terraform]] for tool comparison.
-- Track resource count growth. A surprising amount of growth comes from small [[modules]] instantiated many times (one IAM role per [[AWS Lambda|Lambda]] × 200 Lambdas).
+- Be deliberate about which resources are in TF and which can stay outside. Don't import every DNS record if [[Route53|Route 53]] is fine to manage outside TF.
+- Consider Atlantis or DIY for low-traffic envs and TFC only for prod. See [[CI CD for Terraform]] for tool comparison.
+- Track resource count growth. A surprising amount of growth comes from small modules instantiated many times (one IAM role per [[AWS Lambda|Lambda]] × 200 Lambdas).
 
 ## Slow runs and queueing
 
@@ -34,7 +34,7 @@ Mitigations:
 What goes wrong:
 
 - A sensitive variable defined in two places — you can't read either to compare. Treat as a [[Cyber Security]] handling concern.
-- The same key defined as both a Terraform variable and an environment variable. Each is in its own namespace, so they don't override each other; the [[workspaces|workspace]] ends up with both, and a confusing run.
+- The same key defined as both a Terraform variable and an environment variable. Each is in its own namespace, so they don't override each other; the workspace ends up with both, and a confusing run.
 - A variable set is detached from a workspace and the workspace inherits a different value silently — a form of [[Terraform State Drift]] in the configuration layer.
 
 Treat the precedence as a contract, document where each shared variable is set, and avoid defining the same key in two scopes unless you mean it.
@@ -82,12 +82,12 @@ Pick a naming convention early. Keep it short. Build it around stable axes (env,
 
 ## Sentinel can fight you in subtle ways
 
-[[Sentinel]] is TFC's policy-as-code language. Powerful, but:
+Sentinel is TFC's policy-as-code language. Powerful, but:
 
-- Policies run on the run's plan output. A subtle change to a [[providers|provider]]'s plan format can cause a previously-passing policy to fail without anyone changing the policy.
+- Policies run on the run's plan output. A subtle change to a provider's plan format can cause a previously-passing policy to fail without anyone changing the policy.
 - Soft-mandatory policies that "everyone overrides" gradually erode their own meaning.
 - Debugging a Sentinel failure means reading the policy plus the plan JSON; the error messages aren't always pointing at the actual root cause.
-- Test coverage for policies is hard to maintain; [[OPA]] tooling is more mature in this regard.
+- Test coverage for policies is hard to maintain; OPA tooling is more mature in this regard.
 
 Several teams have ended up replacing Sentinel with OPA for these reasons. TFC supports both.
 
@@ -106,7 +106,7 @@ None of these are reasons to avoid TFC outright; they're reasons to enter the re
 - [[Terraform Cloud Workspaces]]
 - [[Terraform CLI with Cloud Hybrid]]
 - [[Terraform State Drift]]
-- [[CI/CD for Terraform]]
+- [[CI CD for Terraform|CI/CD for Terraform]]
 
 ## References
 

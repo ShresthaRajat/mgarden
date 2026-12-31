@@ -6,7 +6,7 @@ date modified: 2026-04-29
 ---
 #cloud #IaC #terraform #state #claude-curated
 
-[[drift detection|Drift]] is the gap between what [[Terraform]] state says exists and what's actually deployed. Terraform's whole model assumes [[state file|state]] is the source of truth; when reality diverges, plans become misleading and applies risk surprise destruction.
+Drift is the gap between what [[Terraform]] state says exists and what's actually deployed. Terraform's whole model assumes state is the source of truth; when reality diverges, plans become misleading and applies risk surprise destruction.
 
 ## What drift is
 
@@ -20,8 +20,8 @@ Two flavours:
 ## Common causes
 
 - **Manual console changes.** Someone fixed a production incident through the cloud UI and forgot (or didn't know how) to fold the change back into config.
-- **Out-of-band scripts.** A backup script that rotates credentials, an [[AWS Lambda|Lambda]] that updates [[DNS]] records, a cron that scales something nightly.
-- **Provider bugs.** Rare but real — a [[providers|provider]] version computes an attribute differently between runs and shows a phantom diff.
+- **Out-of-band scripts.** A backup script that rotates credentials, an [[AWS Lambda|Lambda]] that updates [[Networking/DNS|DNS]] records, a cron that scales something nightly.
+- **Provider bugs.** Rare but real — a provider version computes an attribute differently between runs and shows a phantom diff.
 - **Deleted resources.** A teammate ran `aws ... delete` on a resource Terraform owned, leaving state pointing at nothing.
 - **External lifecycle.** Resources whose ID changes over time — auto-renewed certs (see [[ACM]]), rotated tokens — can look like drift even when nothing is wrong.
 - **Cross-tool ownership.** Two Terraform configs both think they own the same resource; one's apply is the other's drift.
@@ -36,9 +36,9 @@ terraform plan
 
 For organisation-wide visibility:
 
-- **TFC drift detection** runs scheduled plans across [[workspaces]] and surfaces drift in the UI (paid feature on Plus tier). See [[Terraform Cloud Workspaces]].
-- **[[Atlantis]]** and similar self-hosted runners can be configured to run periodic plans.
-- **Custom [[CI/CD|CI]]** — a nightly job that runs `plan` per workspace and posts non-empty diffs to chat works for smaller estates. [[CloudWatch Alarms SLO Driven|CloudWatch alarms]] or [[EventBridge]] can route alerts.
+- **TFC drift detection** runs scheduled plans across workspaces and surfaces drift in the UI (paid feature on Plus tier). See [[Terraform Cloud Workspaces]].
+- **Atlantis** and similar self-hosted runners can be configured to run periodic plans.
+- **Custom CI** — a nightly job that runs `plan` per workspace and posts non-empty diffs to chat works for smaller estates. [[CloudWatch Alarms SLO Driven|CloudWatch alarms]] or [[EventBridge]] can route alerts.
 
 The detection cadence matters. Drift discovered the morning after it happened is recoverable; drift discovered six months later is forensic archaeology.
 
@@ -102,13 +102,13 @@ For a small estate, a nightly CI job per environment that runs `plan -detailed-e
 - 1 — error
 - 2 — diff present (drift or pending change)
 
-For large estates, paying for TFC's drift detection (or running [[Atlantis]] equivalent) is usually cheaper than maintaining the ad-hoc CI version. See [[CI CD for Terraform]] for the wider tool comparison.
+For large estates, paying for TFC's drift detection (or running Atlantis equivalent) is usually cheaper than maintaining the ad-hoc CI version. See [[CI CD for Terraform]] for the wider tool comparison.
 
 ## Prevention
 
 Drift recovery is straightforward; preventing drift is cultural.
 
-- Make config the only writeable interface. Console access is read-only or break-glass. Pair with [[Least Privileges]] [[IAM]] roles.
+- Make config the only writeable interface. Console access is read-only or break-glass. Pair with [[Least Privileges]] [[Cloud Computing/AWS/Security & Identity/IAM|IAM]] roles.
 - Require all changes through PR. CLI bypass is documented and reviewed (see [[Terraform CLI with Cloud Hybrid]]).
 - Use `lifecycle { ignore_changes = [...] }` for attributes that genuinely belong to another tool — this is "officially sanctioned drift" rather than untracked drift.
 - Run drift detection often enough that whoever caused the drift still remembers what they did. [[Terraform Cloud Pitfalls]] notes how TFC's own drift feature can surprise.

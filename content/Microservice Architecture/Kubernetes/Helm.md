@@ -8,7 +8,7 @@ date modified: Monday, July 10th 2023, 12:40:42 am
 
 Helm is basically a package manager for [Kubernetes](Microservice%20Architecture/Kubernetes/Kubernetes.md) which is used to automates the process of installing, upgrading, configuring, and removing software in a consistent manner. It is used to package yaml files and distribute them in public / private repositories,  manage/create kubernetes deployments with one command.
 
-It is quite powerful due to its templeting capabilities. You can use helm to define multiple pod/service/ingress definition using a [DRY](DRY) template which helps you use a single file to configure common variables that could be interchanged throughout  the operation of the application on the cluster.
+It is quite powerful due to its templeting capabilities. You can use helm to define multiple pod/service/ingress definition using a DRY template which helps you use a single file to configure common variables that could be interchanged throughout  the operation of the application on the cluster.
 
 Some of the tasks that helm enables us to do are:
 -   create new charts from scratch

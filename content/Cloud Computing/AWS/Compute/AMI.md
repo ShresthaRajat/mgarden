@@ -16,14 +16,14 @@ We can use [Packer](DevOps/IAC/Packer/Packer.md) to create AMIs as well.
 
 
 
-This can also be done by the help of [User data](User%20data) scripts, Which uses scripts to run commands and do these tools.
+This can also be done by the help of User data scripts, Which uses scripts to run commands and do these tools.
 
 Also automation and configuration tools could be utilized to perform some of the similar function of the AMIs.
 
 - AWS [CloudFormation](Cloud%20Computing/AWS/Application%20Integration/CloudFormation.md)
 • AWS OpsWorks
 • AWS Systems Manager
-• AWS [Codepipeline](DevOps/CICD/AWS%20Codepipeline), [CodeDeploy](CodeDeploy) etc.
+• AWS Codepipeline, CodeDeploy etc.
 • Chef and Puppet
 • Jenkins
 

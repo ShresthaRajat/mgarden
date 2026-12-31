@@ -6,7 +6,7 @@ date modified: 2026-04-29
 ---
 #observability #aws #security #audit #claude-curated
 
-[[CloudTrail]] is the AWS service that records every API call made against an account: who called what, from where, when, with which parameters, and whether it succeeded. It is the backbone of any security posture, incident investigation, or compliance regime on AWS. Without it you cannot answer "who deleted that bucket" or "did anyone touch the [[IAM]] policy yesterday."
+[[CloudTrail]] is the AWS service that records every API call made against an account: who called what, from where, when, with which parameters, and whether it succeeded. It is the backbone of any security posture, incident investigation, or compliance regime on AWS. Without it you cannot answer "who deleted that bucket" or "did anyone touch the [[Cloud Computing/AWS/Security & Identity/IAM|IAM]] policy yesterday."
 
 ## Event types
 
@@ -24,9 +24,9 @@ Management events are what most teams need 90% of the time. Data events are esse
 
 A trail can deliver events to:
 
-- **[[S3]]** — the canonical long-term destination. [[JSON]] [[gzip]] files, partitioned by date and region.
-- **[[CloudWatch Logs]]** — for near-real-time tailing and metric filters.
-- **[[EventBridge]]** — for fan-out to [[AWS Lambda|Lambda]], [[Step Functions]], or third-party [[SIEM|SIEMs]].
+- **[[S3]]** — the canonical long-term destination. JSON gzip files, partitioned by date and region.
+- **CloudWatch Logs** — for near-real-time tailing and metric filters.
+- **[[EventBridge]]** — for fan-out to [[AWS Lambda|Lambda]], [[Serverless/Step Functions|Step Functions]], or third-party [[SIEM|SIEMs]].
 
 Most production setups use all three: S3 for retention and forensics, [[CloudWatch]] for human investigation, EventBridge for automated detection.
 
@@ -36,7 +36,7 @@ A defensible CloudTrail configuration looks roughly like this:
 
 ### Organisation-wide trail
 
-In [[AWS Organizations]], a single org trail enabled at the management account captures every member account automatically. New accounts are covered the day they join. This avoids the failure mode where a forgotten account has no trail and an attacker pivots through it invisibly.
+In [[AWS Organization|AWS Organizations]], a single org trail enabled at the management account captures every member account automatically. New accounts are covered the day they join. This avoids the failure mode where a forgotten account has no trail and an attacker pivots through it invisibly.
 
 ### Multi-region
 
@@ -48,7 +48,7 @@ Enable **log file integrity validation** so CloudTrail produces a SHA-256 digest
 
 ### Dedicated audit account
 
-Deliver the logs to an S3 bucket in a **separate, locked-down audit account**. The accounts that produce events should not be able to delete the records of those events. Combined with **[[S3 Object Lock]]** in compliance mode, the logs become genuinely immutable for the retention period — no IAM principal, including root, can delete them.
+Deliver the logs to an S3 bucket in a **separate, locked-down audit account**. The accounts that produce events should not be able to delete the records of those events. Combined with **S3 Object Lock** in compliance mode, the logs become genuinely immutable for the retention period — no IAM principal, including root, can delete them.
 
 ### Least-privilege reader
 
@@ -60,7 +60,7 @@ A trail is only useful if you can ask questions of it.
 
 ### CloudTrail Lake
 
-[[CloudTrail Lake]] is the managed query layer: events go into a queryable event-data-store and you write [[SQL]] against them. No infrastructure to set up, no [[Glue]] catalog to maintain. Costs scale with ingest and query volume. Best fit when the audit team wants ad-hoc investigation without a data engineering project.
+CloudTrail Lake is the managed query layer: events go into a queryable event-data-store and you write [[SQL]] against them. No infrastructure to set up, no [[Glue]] catalog to maintain. Costs scale with ingest and query volume. Best fit when the audit team wants ad-hoc investigation without a data engineering project.
 
 ### Athena over S3
 
@@ -93,7 +93,7 @@ Some events are worth a pager regardless of context. Common high-signal alerts:
 - **KMS key disable or deletion**.
 - **Console login from a new country** for privileged users.
 
-Hook these via EventBridge rules that match the relevant event pattern and route to [[PagerDuty]], [[Slack]], or the SIEM (see also [[Event-Driven Architecture]]).
+Hook these via EventBridge rules that match the relevant event pattern and route to PagerDuty, Slack, or the SIEM (see also [[Event-Driven Architecture]]).
 
 ## Retention
 
@@ -107,8 +107,8 @@ For regulated workloads, Object Lock retention should match the longest complian
 
 ## See also
 
-- [[IAM Best Practices]]
-- [[AWS Organizations]]
+- IAM Best Practices
+- [[AWS Organization|AWS Organizations]]
 - [[Cyber Security]]
 - [[Threat Analysis]]
 - [[CloudWatch Alarms SLO Driven]]

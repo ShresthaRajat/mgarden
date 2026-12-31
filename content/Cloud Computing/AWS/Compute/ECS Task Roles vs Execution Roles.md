@@ -6,7 +6,7 @@ date modified: 2026-04-29
 ---
 #aws #ecs #iam #security #claude-curated
 
-Every [[ECS]] task definition can attach **two** [[IAM]] roles. They look similar but they are used by different actors and serve different purposes. Confusing them — or collapsing them into one — is a common source of over-permissioned tasks.
+Every [[ECS]] task definition can attach **two** [[Cloud Computing/AWS/Security & Identity/IAM|IAM]] roles. They look similar but they are used by different actors and serve different purposes. Confusing them — or collapsing them into one — is a common source of over-permissioned tasks.
 
 ## The two roles
 
@@ -21,9 +21,9 @@ The execution role runs **before** your container starts. The task role is what 
 
 The execution role is assumed by the infrastructure that launches the task — the ECS agent on [[EC2]], or the Fargate runtime. It needs permissions for things the agent does on behalf of the task:
 
-- Pull the container image from [[ECR]]
-- Push container logs to [[CloudWatch Logs]]
-- Fetch secrets from [[Secrets Manager]] or [[SSM Parameter Store]] at startup (when referenced via `secrets` in the task definition)
+- Pull the container image from ECR
+- Push container logs to CloudWatch Logs
+- Fetch secrets from Secrets Manager or SSM Parameter Store at startup (when referenced via `secrets` in the task definition)
 - Pull environment files from [[S3]] (when configured)
 
 AWS provides a managed policy for the common case: `AmazonECSTaskExecutionRolePolicy`. It grants ECR pull and CloudWatch Logs writes. You add Secrets Manager / SSM read permissions on top if your task references secrets.
@@ -59,7 +59,7 @@ Separation of concerns. The agent has narrow, predictable infrastructure-level p
 
 Concrete benefits:
 
-- **[[blast radius]]** — a compromised application can only do what the task role allows. It cannot pull arbitrary images or read the log group's secrets.
+- **blast radius** — a compromised application can only do what the task role allows. It cannot pull arbitrary images or read the log group's secrets.
 - **Auditing** — execution-role activity (image pulls, log writes) is uniform across services. Task-role activity is per-app and meaningful for compliance.
 - **Reuse** — the same execution role can be shared across many services in an account. Each service has its own task role.
 

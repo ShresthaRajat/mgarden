@@ -6,7 +6,7 @@ date modified: Monday, July 10th 2023, 12:40:43 am
 ---
 #aws #cloud 
 
-A managed service by [AWS](Cloud%20Computing/AWS/AWS.md) to manage popular software licences like of [Windows](Windows).
+A managed service by [AWS](Cloud%20Computing/AWS/AWS.md) to manage popular software licences like of Windows.
 
 • Used to manage licenses from software vendors
 • For example, manage your Microsoft, Oracle, SAP and IBM licenses

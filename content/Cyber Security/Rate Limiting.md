@@ -10,8 +10,8 @@ date modified: 2026-04-29
 
 ## Why rate limit
 
-- **[[DDoS]] mitigation** — absorb or shed volumetric and application-layer floods (also see [[DoS]]) before they exhaust origin capacity.
-- **[[brute-force]] protection** — slow down credential stuffing, password spraying, OTP guessing, token enumeration. Pair with [[MFA]].
+- **DDoS mitigation** — absorb or shed volumetric and application-layer floods (also see DoS) before they exhaust origin capacity.
+- **brute-force protection** — slow down credential stuffing, password spraying, OTP guessing, token enumeration. Pair with [[MFA]].
 - **API abuse** — prevent scraping, mass enumeration of resources, cost-shifting attacks against metered backends.
 - **Cost control** — protect downstream services that are billed per-request (LLM APIs, third-party SaaS, paid data feeds).
 - **Fairness** — prevent one tenant or one buggy client from starving others of capacity.
@@ -20,10 +20,10 @@ date modified: 2026-04-29
 
 Each layer adds protection but also operational complexity. Defence in depth typically involves several.
 
-- **Edge / [[CDN]]** ([[Cloudflare]], [[Fastly]], Akamai): cheapest place to drop traffic — abuse never reaches the origin. Operates on IP, ASN, country, [[JA3]]/[[JA4]] TLS fingerprint, header signatures.
-- **WAF** ([[Cloudflare WAF]], [[AWS WAF]], Imperva): rate limiting as a rule action, often combined with bot-detection signals. More expressive than raw CDN rules.
+- **Edge / [[CDN]]** ([[CloudFlare|Cloudflare]], Fastly, Akamai): cheapest place to drop traffic — abuse never reaches the origin. Operates on IP, ASN, country, JA3/JA4 TLS fingerprint, header signatures.
+- **WAF** ([[Cloud Computing/Cloudflare/Cloudflare WAF|Cloudflare WAF]], [[Cloud Computing/AWS/Security & Identity/WAF|AWS WAF]], Imperva): rate limiting as a rule action, often combined with bot-detection signals. More expressive than raw CDN rules.
 - **API gateway** (Kong, Apigee, AWS API Gateway): per-route, per-API-key, per-plan quotas. Natural place for tiered service plans.
-- **Application** (in-process middleware: [[NGINX]] `limit_req`, Express middleware, Rails Rack::Attack, ASP.NET rate limiter): finest-grained, can incorporate authenticated user identity, business-logic context, and per-endpoint policies.
+- **Application** (in-process middleware: [[Nginx|NGINX]] `limit_req`, Express middleware, Rails Rack::Attack, ASP.NET rate limiter): finest-grained, can incorporate authenticated user identity, business-logic context, and per-endpoint policies.
 
 The earlier the layer, the cheaper the rejection but the less context available. Application-layer limits know the user; edge limits only know the IP.
 
@@ -51,8 +51,8 @@ The unit you key off determines the strength of the limit. Choices, from cheapes
 - **IP address** — free, but defeated by NAT, mobile carrier-grade NAT (CGNAT), VPNs, and shared cloud egress IPs. Risks blocking many real users behind one egress.
 - **ASN / network range** — group IPs by network owner. Useful for blocking abusive hosting providers without affecting residential users.
 - **TLS fingerprint** (JA3 / JA4) — distinguishes clients by the shape of their TLS handshake. Helps separate scripted tools from browsers, even on a shared IP.
-- **API key** — strong identity for B2B APIs; useless if attackers obtain valid keys. Store in [[Secrets Manager]].
-- **Authenticated user ID** — strongest for logged-in flows; cannot be applied to anonymous endpoints (login, signup). Pairs with [[OAuth]] / [[OIDC]] tokens.
+- **API key** — strong identity for B2B APIs; useless if attackers obtain valid keys. Store in Secrets Manager.
+- **Authenticated user ID** — strongest for logged-in flows; cannot be applied to anonymous endpoints (login, signup). Pairs with OAuth / OIDC tokens.
 - **Session / cookie** — useful for unauthenticated browser flows, but can be rotated by attackers.
 
 For login endpoints, layer at least two: IP **and** username, so neither single bypass route works.
@@ -74,7 +74,7 @@ For login flows, deliberately do **not** leak whether a 429 was triggered by use
 
 - **Shared NAT collateral damage** — a school, office, or country can sit behind one egress IP. Per-IP limits bite real users.
 - **Health check exemption** — internal probes hit endpoints far more often than humans; either exempt them or use unauthenticated cheap endpoints.
-- **State loss on restart** — in-process counters reset when the process restarts. For meaningful enforcement, store counters in [[Redis]], Memcached, or a similar shared store.
+- **State loss on restart** — in-process counters reset when the process restarts. For meaningful enforcement, store counters in Redis, Memcached, or a similar shared store.
 - **Clock skew across nodes** — sliding-window implementations drift if nodes disagree on time. Use a centralised store or NTP-synchronised clocks.
 - **Backoff loops** — clients that retry immediately on 429 amplify the problem. Document `Retry-After` and exponential backoff.
 - **Blocking is loud** — hard 429s tell attackers their probe was detected. Some teams prefer **shadow throttling** (silently slowing or returning fake-success responses) for credential stuffing, to avoid signalling.
@@ -87,7 +87,7 @@ Rate limiting alone does not stop a determined attacker — it raises cost and s
 - Bot management (signal-based detection, CAPTCHA challenges).
 - Anomaly detection on behavioural patterns — feeds into [[SIEM]] / [[SOAR]] and [[IDS]] / [[IPS]] signals.
 - Account lockout policies for repeated auth failure.
-- WAF rules for known abuse signatures — see [[Monitoring Cloudflare Security Events]] and [[OWASP CRS|OWASP CRS]].
+- WAF rules for known abuse signatures — see [[Monitoring Cloudflare Security Events]] and OWASP CRS.
 
 ## Key takeaways
 

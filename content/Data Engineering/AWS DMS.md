@@ -10,7 +10,7 @@ AWS [[DMS|Database Migration Service]] migrates data between [[Databases]] — b
 
 ## Components
 
-- **Replication instance** — [[EC2]] instance that runs the migration. Sized by source data volume and [[CDC]] throughput.
+- **Replication instance** — [[EC2]] instance that runs the migration. Sized by source data volume and CDC throughput.
 - **Source endpoint** — connection details for the source database.
 - **Target endpoint** — connection details for the target.
 - **Replication task** — defines what to migrate (which schemas/tables) and how.

@@ -60,7 +60,7 @@ i.e.
 
 -   10.0.0.0: Network address.
 -   10.0.0.1: Reserved by AWS for the VPC router.
--   10.0.0.2: Reserved by AWS for [[DNS]].
+-   10.0.0.2: Reserved by AWS for [[Networking/DNS|DNS]].
 -   10.0.0.3: Reserved by AWS for future use.
 -   10.0.0.255: Network broadcast address. We do not support broadcast in a VPC, therefore we reserve this address.
 

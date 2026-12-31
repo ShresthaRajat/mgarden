@@ -6,11 +6,11 @@ date modified: 2026-04-29
 ---
 #networking #claude-curated
 
-The **apex domain** (also called the root, naked, or zone apex — for example `example.com` rather than `www.example.com`) carries a structural limitation in [[DNS]]: it cannot host a [[CNAME]] record. This shapes how teams point root domains at SaaS providers, load balancers, and [[CDN|CDNs]].
+The **apex domain** (also called the root, naked, or zone apex — for example `example.com` rather than `www.example.com`) carries a structural limitation in [[Networking/DNS|DNS]]: it cannot host a CNAME record. This shapes how teams point root domains at SaaS providers, load balancers, and [[CDN|CDNs]].
 
 ## Why apex CNAMEs are forbidden
 
-The DNS specification (RFC 1034 / RFC 2181) requires that the zone apex hold both a Start of Authority ([[DNS|SOA]]) record and Name Server (NS) records. A CNAME, by definition, says "this name is an alias for another name and has no other records." Allowing a CNAME at the apex would conflict with the mandatory SOA and NS records that must live there.
+The DNS specification (RFC 1034 / RFC 2181) requires that the zone apex hold both a Start of Authority ([[Networking/DNS|SOA]]) record and Name Server (NS) records. A CNAME, by definition, says "this name is an alias for another name and has no other records." Allowing a CNAME at the apex would conflict with the mandatory SOA and NS records that must live there.
 
 Resolvers strictly enforce this. If you attempt to add `example.com  CNAME  app.saas-provider.net`, an authoritative DNS server should reject the configuration.
 
@@ -39,8 +39,8 @@ The DNS provider resolves the CNAME chain **server-side** at query time and retu
 
 Compatible providers include:
 
-- **[[Cloudflare]]** — free CNAME flattening on every plan, automatic when you create a CNAME at the apex. See also [[Cloudflare Plans]].
-- **[[Route 53]]** — alias records, but only for AWS resources (CloudFront, ELB, S3 website, API Gateway, another Route 53 record).
+- **[[CloudFlare|Cloudflare]]** — free CNAME flattening on every plan, automatic when you create a CNAME at the apex. See also [[Cloudflare Plans]].
+- **[[Route53|Route 53]]** — alias records, but only for AWS resources (CloudFront, ELB, S3 website, API Gateway, another Route 53 record).
 - **DNSimple** — branded as ALIAS.
 - **DNS Made Easy** — branded as ANAME.
 - **NS1** — ALIAS.
@@ -73,7 +73,7 @@ Cloudflare's free CNAME flattening applies whenever the domain uses Cloudflare n
 
 ## TLS interaction
 
-A separate concern: certificates for the apex must include the apex name in the SAN list. A wildcard like `*.example.com` does **not** cover `example.com` itself. See [[TLS Certificate Authorities]] and [[TLS]].
+A separate concern: certificates for the apex must include the apex name in the SAN list. A wildcard like `*.example.com` does **not** cover `example.com` itself. See [[TLS Certificate Authorities]] and TLS.
 
 ## Key takeaways
 
@@ -84,7 +84,7 @@ A separate concern: certificates for the apex must include the apex name in the 
 
 ## See also
 
-- [[DNS]]
+- [[Networking/DNS|DNS]]
 - [[TLS Certificate Authorities]]
 - [[Networking]]
 - [[Cloudflare for SaaS]]

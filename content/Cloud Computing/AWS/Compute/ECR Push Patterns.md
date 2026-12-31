@@ -6,13 +6,13 @@ date modified: 2026-04-29
 ---
 #aws #ecr #ci #security #claude-curated
 
-[[ECR]] (Elastic Container Registry) is AWS's managed [[Docker]] registry. Each repository is an authentication and authorization boundary, so the way repos are organised and the way CI is granted access matter for both [[blast radius]] and operational hygiene.
+ECR (Elastic Container Registry) is AWS's managed [[Docker]] registry. Each repository is an authentication and authorization boundary, so the way repos are organised and the way CI is granted access matter for both blast radius and operational hygiene.
 
 ## Repository organisation
 
 Two common shapes:
 
-- **Per-service repos** — one repo per deployable image (`payments-api`, `payments-worker`, `frontend-web`). Easiest to reason about, fine-grained [[IAM]], lifecycle policies tuned per service.
+- **Per-service repos** — one repo per deployable image (`payments-api`, `payments-worker`, `frontend-web`). Easiest to reason about, fine-grained [[Cloud Computing/AWS/Security & Identity/IAM|IAM]], lifecycle policies tuned per service.
 - **Per-team repos** with image tags identifying the service. Fewer repos to manage but harder to scope IAM and lifecycle.
 
 Per-service is the default for most teams. The cost of an extra repo is zero; the clarity is worth it.
@@ -71,7 +71,7 @@ aws ecr get-login-password --region eu-west-1 \
 
 The token is valid for 12 hours. CI typically gets a fresh token at the start of each job.
 
-For [[OIDC]]-federated CI (GitHub Actions, GitLab, CircleCI), the CI provider trades a workload identity token for short-lived AWS credentials and never holds long-lived access keys.
+For OIDC-federated CI (GitHub Actions, GitLab, CircleCI), the CI provider trades a workload identity token for short-lived AWS credentials and never holds long-lived access keys.
 
 ## Tag immutability
 
@@ -135,7 +135,7 @@ Two patterns:
 Two tiers:
 
 - **Basic scanning** — free, on-push, uses the open-source Clair database. Limited to OS package CVEs.
-- **Enhanced scanning** — backed by [[AWS Inspector|Amazon Inspector]]. Continuous (rescans on new CVE data), covers OS packages and language-level dependencies (npm, pip, gem, maven, etc.), and integrates with Security Hub.
+- **Enhanced scanning** — backed by [[Inspector|Amazon Inspector]]. Continuous (rescans on new CVE data), covers OS packages and language-level dependencies (npm, pip, gem, maven, etc.), and integrates with Security Hub.
 
 Enhanced is paid per image scanned. For production-bound images it is usually worth it; for ephemeral dev images, basic is fine.
 

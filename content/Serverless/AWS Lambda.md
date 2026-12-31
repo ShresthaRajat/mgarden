@@ -12,7 +12,7 @@ AWS Lambda is a function-as-a-service runtime. You upload code, Lambda runs it o
 
 A Lambda invocation runs in a **micro-VM** (Firecracker) that goes through three phases:
 
-1. **Init phase** — the runtime starts, dependencies load, top-level module code executes. This is the [[cold start]].
+1. **Init phase** — the runtime starts, dependencies load, top-level module code executes. This is the cold start.
 2. **Invoke phase** — your handler runs against the event payload. Repeated invocations on the same container reuse this state (warm starts).
 3. **Freeze / shutdown** — between invocations the container is frozen (CPU paused). After idle timeout (minutes, not guaranteed) it is destroyed.
 
@@ -72,8 +72,8 @@ Each container has a writable `/tmp` directory, sized from 512 MB up to **10 GB*
 
 ## See also
 
-- [[API Gateway]]
-- [[Step Functions]]
+- [[Serverless/API Gateway|API Gateway]]
+- [[Serverless/Step Functions|Step Functions]]
 - [[Lambda RDS Pitfalls]]
 - [[Serverless Cost Models]]
 - [[Event-Driven Architecture]]

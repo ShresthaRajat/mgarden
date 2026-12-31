@@ -42,7 +42,7 @@ Both are "no-[[EC2]]" compute. Pricing styles differ:
 |---|---|---|
 | Granularity | Per ms | Per second (1 min minimum) |
 | Idle cost | Zero | Full task cost while running |
-| [[cold start|Cold start]] | Yes | No (long-running tasks) |
+| Cold start | Yes | No (long-running tasks) |
 | Max duration | 15 min | Unbounded |
 
 A useful frame: Lambda dominates for **small, intermittent** workloads; [[Fargate]] (or EC2) wins for **sustained high-throughput** ones.
@@ -82,13 +82,13 @@ Serverless shines when load is **bursty** — you pay nothing during quiet hours
 Look at the load curve before committing:
 
 - **Spiky / unpredictable** → Lambda + [[DynamoDB]] on-demand.
-- **Steady high throughput** → Fargate / EC2 + DynamoDB provisioned (or RDS, [[OpenSearch]], [[Aurora]]).
+- **Steady high throughput** → Fargate / EC2 + DynamoDB provisioned (or RDS, OpenSearch, [[Aurora]]).
 - **Hybrid** → Lambda for the long tail of endpoints, a container for the hot one.
 
 ## See also
 
 - [[AWS Lambda]]
-- [[API Gateway]]
+- [[Serverless/API Gateway|API Gateway]]
 - [[Lambda RDS Pitfalls]]
 - [[Serverless Framework vs Terraform]]
 

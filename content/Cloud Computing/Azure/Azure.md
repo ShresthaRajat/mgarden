@@ -86,7 +86,7 @@ The Regions with atleast 3 AZs are:
 - \*Azure Table Storage (Wide column NoSQL Database)
 - Azure Data Box/Azure Databox Heavy (Rugged breifcase computer)
 - Azure Archive Storage (Long term cold storage)
-- Azure Data Lake Storage (centralized repository like [Snowflake](Snowflake))
+- Azure Data Lake Storage (centralized repository like Snowflake)
 
 
 ## Database Services

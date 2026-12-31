@@ -6,7 +6,7 @@ date modified: 2026-04-29
 ---
 #serverless #aws #orchestration #claude-curated
 
-AWS Step Functions is a serverless workflow [[orchestration|orchestrator]]. You define a state machine in JSON (Amazon States Language, ASL), and the service runs it — invoking [[AWS Lambda]] functions, AWS service APIs, or other workflows, with built-in retries, error handling, and visual execution history.
+AWS Step Functions is a serverless workflow orchestrator. You define a state machine in JSON (Amazon States Language, ASL), and the service runs it — invoking [[AWS Lambda]] functions, AWS service APIs, or other workflows, with built-in retries, error handling, and visual execution history.
 
 ## Two workflow types
 
@@ -18,7 +18,7 @@ AWS Step Functions is a serverless workflow [[orchestration|orchestrator]]. You 
 | Invocation modes | Async only | Async or sync |
 | Use case | Long-running, auditable | High-volume, short, event processing |
 
-**Standard** is the default for human-paced or hour-scale work — order processing, batch coordination, data pipelines. **Express** is built for high-TPS, short workflows — IoT event handling, API request [[fan-out]], stream processing.
+**Standard** is the default for human-paced or hour-scale work — order processing, batch coordination, data pipelines. **Express** is built for high-TPS, short workflows — IoT event handling, API request fan-out, stream processing.
 
 ## Amazon States Language (ASL)
 
@@ -92,7 +92,7 @@ Step Functions can call **50+ AWS services** directly via *optimised* and *AWS S
 
 - [[AWS Lambda]]
 - [[Event-Driven Architecture]]
-- [[API Gateway]]
+- [[Serverless/API Gateway|API Gateway]]
 
 ## References
 

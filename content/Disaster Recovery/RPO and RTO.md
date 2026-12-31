@@ -10,8 +10,8 @@ The two numbers that anchor every [[Disaster Recovery Concept|disaster recovery]
 
 ## Definitions
 
-- **[[RPO]] (Recovery Point Objective)** — the maximum acceptable amount of data loss, measured in time. "We can lose at most 1 hour of data" means RPO = 1 hour. It defines how often you must capture state.
-- **[[RTO]] (Recovery Time Objective)** — the maximum acceptable downtime. "We must be back online within 4 hours" means RTO = 4 hours. It defines how fast you must recover.
+- **RPO (Recovery Point Objective)** — the maximum acceptable amount of data loss, measured in time. "We can lose at most 1 hour of data" means RPO = 1 hour. It defines how often you must capture state.
+- **RTO (Recovery Time Objective)** — the maximum acceptable downtime. "We must be back online within 4 hours" means RTO = 4 hours. It defines how fast you must recover.
 
 A useful way to remember: RPO looks backward from the failure (how much do we lose?), RTO looks forward from the failure (how long until we're back?).
 
@@ -72,8 +72,8 @@ AWS frames four strategies, ordered cheapest/slowest to most expensive/fastest:
 
 - RPO 24h, RTO 24h → Backup & Restore is sufficient and cheapest.
 - RPO 1h, RTO 4h → Pilot Light, with cross-region replication for stateful services.
-- RPO minutes, RTO minutes → Warm Standby with [[Route 53]] [[failover]].
-- RPO ~0, RTO ~0 → Active-active, multi-region writes ([[DynamoDB Global Tables]], [[Aurora Global Database]] with managed failover).
+- RPO minutes, RTO minutes → Warm Standby with [[Route53|Route 53]] failover.
+- RPO ~0, RTO ~0 → Active-active, multi-region writes (DynamoDB Global Tables, Aurora Global Database with managed failover).
 
 The strategy is a target, not a label. You need to test that the architecture actually meets the numbers — most teams discover their RTO is 3x what they assumed the first time they run a real drill.
 
@@ -82,7 +82,7 @@ The strategy is a target, not a label. You need to test that the architecture ac
 - Setting RPO/RTO without business sign-off, then under-investing or over-investing.
 - Treating RPO/RTO as static. They drift as the product changes; revisit annually.
 - Not testing — an estimated RTO is a guess until proven.
-- Forgetting that [[DNS]] TTLs, certificate renewals, and third-party dependencies all eat into RTO.
+- Forgetting that [[Networking/DNS|DNS]] TTLs, certificate renewals, and third-party dependencies all eat into RTO.
 - Calculating RPO from backup *start* time instead of *completion* time. A 2-hour backup taken every 4 hours has RPO closer to 6 hours.
 
 ## See also

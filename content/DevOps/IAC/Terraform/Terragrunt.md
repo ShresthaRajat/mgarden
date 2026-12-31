@@ -6,7 +6,7 @@ date modified: Monday, July 10th 2023, 12:40:42 am
 ---
 #cloud #IaC #terraform #DRY
 
-A thin wrapper created around [Terraform](DevOps/IAC/Terraform/Terraform.md) that helps on keeping the cloud configuration IaC [DRY](DRY).  It is built by Gruntworks to extend the utility of terraform.
+A thin wrapper created around [Terraform](DevOps/IAC/Terraform/Terraform.md) that helps on keeping the cloud configuration IaC DRY.  It is built by Gruntworks to extend the utility of terraform.
 
 I helps on:
 - Executing multiple, complex terraform command at once

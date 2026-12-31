@@ -98,7 +98,7 @@ Gives you a rich performance insights of your database.
 
 ## When not to use RDS?
 - When using other types of DB than (Mysql, MariaDB, SQL Server, PostgreSQL, Oracle)
-- If you need Root access to the instance OS use [Database NoSQLNoSQLNoSQLNoSQLon EC2](Database%20NoSQLNoSQLNoSQLNoSQLon%20EC2)
+- If you need Root access to the instance OS use [Database on EC2](Cloud%20Computing/AWS/Databases/Database%20on%20EC2.md)
 
 ![](Attachments/Pasted%20image%2020230322225104.png)
 

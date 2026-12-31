@@ -6,12 +6,12 @@ date modified: 2026-04-29
 ---
 #data #aws #warehouse #claude-curated
 
-Two dominant analytics patterns on AWS: a managed [[MPP]] [[Data Warehouse|data warehouse]] ([[Redshift]]) versus a [[Data Lakes|data lake]] of [[Parquet]] files on [[S3]] queried by external engines ([[Athena]], [[Apache Spark|Spark]], [[Redshift Spectrum]]). They solve overlapping problems with very different trade-offs.
+Two dominant analytics patterns on AWS: a managed MPP [[Data Warehouse|data warehouse]] ([[Redshift]]) versus a [[Data Lakes|data lake]] of Parquet files on [[S3]] queried by external engines ([[Athena]], Spark, Redshift Spectrum). They solve overlapping problems with very different trade-offs.
 
 ## The two architectures
 
-- **Redshift** — [[columnar storage|columnar]] MPP warehouse. Storage and compute are coupled (provisioned clusters) or partially decoupled (RA3 nodes with managed storage, [[Redshift Serverless]]). Data is loaded into Redshift-managed storage, queried via SQL.
-- **S3 + Parquet lake** — Parquet files in S3, schema in the [[AWS Glue Jobs|Glue Data Catalog]]. Any compatible engine reads in place: Athena, [[EMR]]/Spark, Redshift Spectrum, [[Trino]], DuckDB. No ingestion into a proprietary store.
+- **Redshift** — columnar MPP warehouse. Storage and compute are coupled (provisioned clusters) or partially decoupled (RA3 nodes with managed storage, Redshift Serverless). Data is loaded into Redshift-managed storage, queried via SQL.
+- **S3 + Parquet lake** — Parquet files in S3, schema in the [[AWS Glue Jobs|Glue Data Catalog]]. Any compatible engine reads in place: Athena, [[EMR]]/Spark, Redshift Spectrum, Trino, DuckDB. No ingestion into a proprietary store.
 
 ## Comparison
 
@@ -46,7 +46,7 @@ Two dominant analytics patterns on AWS: a managed [[MPP]] [[Data Warehouse|data 
 
 Almost no production setup is purely one or the other. The common shape:
 
-1. **Raw / bronze on S3** — every event, log, [[CDC]] record lands here cheaply. Parquet, partitioned by date.
+1. **Raw / bronze on S3** — every event, log, CDC record lands here cheaply. Parquet, partitioned by date.
 2. **Cleaned / silver on S3** — deduplicated, validated, joined with reference data. Still on S3, still queryable by anything.
 3. **Curated / gold in Redshift** — pre-aggregated, dimensionally modelled tables for BI. Loaded from silver via `COPY` or Spectrum.
 
@@ -84,7 +84,7 @@ Inverting the same dataset with thousands of dashboard queries per hour flips th
 The lake's "schema-on-read" flexibility is also its biggest operational risk. A producer changes a column type from `int` to `string` and silent corruption propagates to every downstream consumer. Mitigations:
 
 - Enforce schema at write time (Glue contract validation, dbt tests on landing).
-- Use [[Apache Iceberg|Iceberg]] / Delta / Hudi for managed [[schema evolution]] with explicit DDL.
+- Use Iceberg / Delta / Hudi for managed schema evolution with explicit DDL.
 - Monitor Glue crawlers — they can mask type drift by widening to `string`.
 
 Redshift forces you to declare types up front; the lake pushes that discipline onto your pipeline tooling.

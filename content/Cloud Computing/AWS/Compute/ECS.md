@@ -8,7 +8,7 @@ date modified: Monday, July 10th 2023, 12:40:43 am
 ---
 #aws #cloud #containers 
 
-Amazon ECS is a fully managed [Container orchestration](Container%20orchestration) service by [AWS](Cloud%20Computing/AWS/AWS.md) that helps you easily deploy, manage, and scale containerized applications. It deeply integrates with the rest of the AWS platform to provide a secure and easy-to-use solution for running [container](container) workloads in the cloud and now on your infrastructure with Amazon ECS Anywhere.
+Amazon ECS is a fully managed Container orchestration service by [AWS](Cloud%20Computing/AWS/AWS.md) that helps you easily deploy, manage, and scale containerized applications. It deeply integrates with the rest of the AWS platform to provide a secure and easy-to-use solution for running container workloads in the cloud and now on your infrastructure with Amazon ECS Anywhere.
 
 
 ![Pasted image 20230103141505](Attachments/Pasted%20image%2020230103141505.png)
@@ -40,7 +40,7 @@ There is also another scaling type for the service to create new tasks according
 
 
 ## ECS with ALB
-An AWS [ALB](ALB) can be used to balance load within the ECS services.
+An AWS ALB can be used to balance load within the ECS services.
 
 Since the container service will create a dynamic port exposed the ALB can map them automatically. 
 

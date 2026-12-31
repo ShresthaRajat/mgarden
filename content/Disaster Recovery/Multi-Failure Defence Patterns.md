@@ -25,9 +25,9 @@ The pattern: every layer assumes the layer above it failed.
 
 The cheapest tier. AWS makes these almost-free if you use managed services correctly:
 
-- [[RDS Multi-AZ]] — synchronous standby in another AZ; automatic [[failover]] in 60–120s.
+- RDS Multi-AZ — synchronous standby in another AZ; automatic failover in 60–120s.
 - Auto Scaling Groups spread across at least two AZs.
-- Application Load Balancer ([[ALB]]) with cross-zone load balancing and target health checks.
+- Application Load Balancer (ALB) with cross-zone load balancing and target health checks.
 - [[ECS]]/EKS — schedule across multiple AZs with topology constraints.
 
 Mistakes here are usually omissions: a single-AZ RDS instance, an ASG with min=1 in one AZ, a NAT gateway in only one AZ.
@@ -36,10 +36,10 @@ Mistakes here are usually omissions: a single-AZ RDS instance, an ASG with min=1
 
 Rare but real (control-plane outages, fibre cuts, large-scale events). Defences:
 
-- **Stateful tier** — cross-region replication ([[Aurora Global Database|Aurora Global]], [[DynamoDB Global Tables]], [[S3]] CRR).
-- **Stateless tier** — pre-baked AMIs/container images replicated to [[ECR]] in the secondary region; [[IaC]] ready to apply.
-- **Routing** — [[Route 53]] health checks + failover record, or weighted records for active-active.
-- **Secrets and config** — replicated to the DR region ([[Secrets Manager]] replication, [[SSM Parameter Store|Parameter Store]] rebuilt by IaC).
+- **Stateful tier** — cross-region replication (Aurora Global, DynamoDB Global Tables, [[S3]] CRR).
+- **Stateless tier** — pre-baked AMIs/container images replicated to ECR in the secondary region; [[IaC]] ready to apply.
+- **Routing** — [[Route53|Route 53]] health checks + failover record, or weighted records for active-active.
+- **Secrets and config** — replicated to the DR region (Secrets Manager replication, Parameter Store rebuilt by IaC).
 
 The biggest gotcha is dependencies: certificates issued in one region can't be used in another ([[ACM]] is regional except for CloudFront), [[KMS]] keys are regional unless multi-region. Build a regional dependency list as part of the DR runbook.
 
@@ -50,7 +50,7 @@ This is the failure mode that catches most teams, and a key concern for [[Cyber 
 The defence is **account isolation**:
 
 - Backups live in a separate AWS account, in a backup-only role.
-- The production account has an [[IAM]] role that can **write** to the backup vault but cannot **delete** or **shorten retention**.
+- The production account has an [[Cloud Computing/AWS/Security & Identity/IAM|IAM]] role that can **write** to the backup vault but cannot **delete** or **shorten retention**.
 - The backup account has its own root credentials, stored offline (cold storage, hardware token).
 - Vault Lock in compliance mode prevents even the backup-account admin from shortening retention.
 - Multi-region copies inside the backup account.
@@ -85,7 +85,7 @@ The argument in three lines:
 
 ## AWS Organizations and SCPs
 
-Service Control Policies ([[SCP|SCPs]]) are the [[AWS Organizations|org-level]] guardrail layer:
+Service Control Policies (SCPs) are the [[AWS Organization|org-level]] guardrail layer:
 
 - Deny `s3:DeleteBucket` and `s3:PutBucketVersioning` (with action `Suspended`) in the backup account, even for the root user.
 - Deny modifications to the SCPs themselves outside of an approved change process.

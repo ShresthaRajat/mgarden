@@ -6,7 +6,7 @@ date modified: Monday, July 10th 2023, 12:40:42 am
 ---
 #networking #networking #os 
 
-See also [[Networking]], [[Webservers]], [[DNS]].
+See also [[Networking]], [[Webservers]], [[Networking/DNS|DNS]].
 
 [Aliases](Cyber%20Operations/Operation%20Tools/Aliases.md)
 [Nginx](Cyber%20Operations/Operation%20Tools/Nginx.md)
@@ -18,4 +18,4 @@ See also [[Networking]], [[Webservers]], [[DNS]].
 [Pop OS](Cyber%20Operations/Operation%20Tools/Pop%20OS.md)
 [Windows Server](Cyber%20Operations/Operation%20Tools/Windows%20Server.md)
 [WSL](Cyber%20Operations/Operation%20Tools/WSL.md)
-[WSmicrosoftL2](WSmicrosoftL2)
+WSmicrosoftL2

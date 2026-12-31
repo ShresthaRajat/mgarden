@@ -17,4 +17,4 @@ Security levels include:
 	• Encryption at rest
 	• TLS encryption in-transit
 	• TLS based certificate authentication
-	• SASL/SCRAM authentication secured by AWS [Secrets Manager](Secrets%20Manager)
+	• SASL/SCRAM authentication secured by AWS Secrets Manager

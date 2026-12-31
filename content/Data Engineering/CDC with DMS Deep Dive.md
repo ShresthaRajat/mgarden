@@ -6,7 +6,7 @@ date modified: 2026-04-29
 ---
 #data #aws #cdc #replication #claude-curated
 
-Builds on [AWS DMS](AWS%20DMS.md). Where that note covers [[DMS]] broadly, this one focuses on the [[CDC]] half — what Change Data Capture actually does, how DMS reads each engine's transaction log, and the failure modes you only hit in production.
+Builds on [AWS DMS](AWS%20DMS.md). Where that note covers [[DMS]] broadly, this one focuses on the CDC half — what Change Data Capture actually does, how DMS reads each engine's transaction log, and the failure modes you only hit in production.
 
 ## What CDC is
 

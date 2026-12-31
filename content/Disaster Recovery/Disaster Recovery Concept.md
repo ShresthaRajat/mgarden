@@ -18,14 +18,14 @@ DR is more than the technical mechanisms:
 - **Communication** — who decides, who's notified, who talks to customers.
 - **Testing** — proves all of the above actually works.
 
-A team that has snapshots but no runbook has a recovery hope, not a recovery plan. The full plan is part of the broader [[BCP|Business Continuity Plan]].
+A team that has snapshots but no runbook has a recovery hope, not a recovery plan. The full plan is part of the broader Business Continuity Plan.
 
 ## DR drills
 
 Drills are the single highest-leverage DR activity. Two flavours:
 
 - **Tabletop** — walk through the runbook in a meeting room. "The primary region is unreachable. What's our first step? Who calls AWS? Where's the runbook?" Cheap, useful, surfaces gaps in days not hours of lead time.
-- **Full restore** — actually execute the runbook against a real DR environment. Measure end-to-end time-to-recover. Compare to [[RTO]]. Iterate.
+- **Full restore** — actually execute the runbook against a real DR environment. Measure end-to-end time-to-recover. Compare to [[RPO and RTO|RTO]]. Iterate.
 
 Cadence: tabletop quarterly, full-restore at least annually for Tier 1 systems. The first run will overshoot RTO by 2–5x; that's expected. Each subsequent run improves as the runbook is tightened.
 
@@ -34,11 +34,11 @@ Cadence: tabletop quarterly, full-restore at least annually for Tier 1 systems. 
 The folklore is well-founded. An untested DR plan fails for a thousand small reasons:
 
 - The runbook references a Confluence page that's been moved.
-- The [[IAM]] role used in the runbook had its permissions tightened a year ago. (See [[Least Privileges]].)
+- The [[Cloud Computing/AWS/Security & Identity/IAM|IAM]] role used in the runbook had its permissions tightened a year ago. (See [[Least Privileges]].)
 - The DR [[Terraform]] state references a module that no longer exists in the registry.
 - The on-call engineer doesn't have credentials for the backup account.
-- The certificate used by the [[failover]] endpoint has expired.
-- The [[DNS]] TTLs are 24 hours.
+- The certificate used by the failover endpoint has expired.
+- The [[Networking/DNS|DNS]] TTLs are 24 hours.
 - The recovery depends on a [[AWS Lambda|Lambda]] that depends on a layer that lives only in the failed region.
 
 None of these show up in a diagram. All of them show up in the first drill. An RTO estimate without a drill is a guess; the only evidence that a system meets its RTO is that it has met its RTO recently.
@@ -63,7 +63,7 @@ Designing for DR forces architectural rigor in ways nothing else does:
 - **Idempotency** — recovery often involves replaying events, retrying operations, partial completion. Non-idempotent code becomes obvious during a drill.
 - **Infrastructure-as-code** — rebuilding manually is too slow. Terraform/CloudFormation isn't optional for any system that has an RTO. See also [[GitOps]].
 - **Coupling and dependencies** — DR exposes hidden coupling. "We can't restore the API without the auth service, but we can't deploy auth without the secrets in this other region." These are bugs in the architecture; recovery testing finds them.
-- **Observability** — you can't recover what you can't see. DR teams are also observability teams: dashboards for replication lag, backup age, failover-readiness; alarms on the things that would silently invalidate the DR plan ([[CloudWatch]] / [[CloudWatch Alarms SLO Driven]] / [[SLO]]).
+- **Observability** — you can't recover what you can't see. DR teams are also observability teams: dashboards for replication lag, backup age, failover-readiness; alarms on the things that would silently invalidate the DR plan ([[CloudWatch]] / [[CloudWatch Alarms SLO Driven]] / SLO).
 - **Compliance underpinning** — SOC 2, [[ISO 27001]], HIPAA, PCI all require documented DR with regular testing. The work is the same; the audit is the byproduct.
 
 The skills that DR demands — IaC, observability, immutability, runbook discipline, blast-radius thinking — are the same skills that distinguish a senior cloud engineer from a junior one. DR is therefore one of the best growth vectors available, even outside the formal reliability mandate.

@@ -17,8 +17,8 @@ A managed cluster platform by [AWS](Cloud%20Computing/AWS/AWS.md) for Apache Had
 [CloudWatch](Cloud%20Computing/AWS/Monitoring/CloudWatch.md) for monitoring cluster 
 [IAM](Cloud%20Computing/AWS/Security%20&%20Identity/IAM.md) for managing permissions
 [CloudTrail](Cloud%20Computing/AWS/Monitoring/CloudTrail.md) for auditing
-[AWS DataPipeline](AWS%20DataPipeline) to schedule and start clusters
-[Lake Formation](Lake%20Formation) To create data in S3 [Data Lake](Software%20Engineering/Datastores/Big%20Data/Data%20Lakes.md)
+[AWS DataPipeline](Cloud%20Computing/AWS/Databases/Data%20Pipeline.md) to schedule and start clusters
+[Lake Formation](Cloud%20Computing/AWS/Databases/AWS%20Lake%20Formation.md) To create data in S3 [Data Lake](Software%20Engineering/Datastores/Big%20Data/Data%20Lakes.md)
 
 ![](Attachments/Pasted%20image%2020230324224508.png)
 

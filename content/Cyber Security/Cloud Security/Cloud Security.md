@@ -18,5 +18,5 @@ date modified: Monday, July 10th 2023, 12:40:42 am
 [WAF](Cyber%20Security/Cloud%20Security/WAF.md)
 [Zero-Trust](Cyber%20Security/Cloud%20Security/Zero-Trust.md)
 [Encryption](Cyber%20Security/Cryptography/Encryption.md)
-[Key Storage](Key%20Storage)
+Key Storage
 

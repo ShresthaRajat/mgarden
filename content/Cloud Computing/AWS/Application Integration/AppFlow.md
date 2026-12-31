@@ -8,13 +8,13 @@ date modified: Monday, July 10th 2023, 12:40:43 am
 ---
 #aws #cloud
 
-A fully managed service from [AWS](Cloud%20Computing/AWS/AWS.md) that allows you to integrate other SaaS services (Salesforce, Slack) with AWS services like [S3](Cloud%20Computing/AWS/Storage/S3.md), [Redshift](Cloud%20Computing/AWS/Databases/Redshift.md), [Snowflake](Snowflake), etc securely.
+A fully managed service from [AWS](Cloud%20Computing/AWS/AWS.md) that allows you to integrate other SaaS services (Salesforce, Slack) with AWS services like [S3](Cloud%20Computing/AWS/Storage/S3.md), [Redshift](Cloud%20Computing/AWS/Databases/Redshift.md), Snowflake, etc securely.
 
 ## Characteristics
 
 • Can run up to 100 GB of data per flow
 • Performs data transformations like mapping, merging, masking, filtering, and validation as part of the flow
-• Leverages AWS [PrivateLink](PrivateLink) for secure transfer of data using private endpoints
+• Leverages AWS PrivateLink for secure transfer of data using private endpoints
 • Encryption through AWS [KMS](Cloud%20Computing/AWS/Security%20&%20Identity/KMS.md) and fine-grained permissions can be applied  sing AWS IAM policies
 
 ![](Attachments/Pasted%20image%2020230325221254.png)

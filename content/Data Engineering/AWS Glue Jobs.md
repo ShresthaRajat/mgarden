@@ -6,7 +6,7 @@ date modified: 2026-04-29
 ---
 #data #aws #etl #claude-curated
 
-AWS [[Glue]] is a serverless [[ETL]] service that runs [[Apache Spark]] jobs on managed infrastructure. You write [[PySpark]] or Scala, Glue provisions the cluster, runs the job, tears it down. No [[EMR]] cluster to manage.
+AWS [[Glue]] is a serverless [[ETL]] service that runs Apache Spark jobs on managed infrastructure. You write PySpark or Scala, Glue provisions the cluster, runs the job, tears it down. No [[EMR]] cluster to manage.
 
 ## Job types
 
@@ -21,7 +21,7 @@ For data lake ETL, **Spark** is the default.
 
 ## DynamicFrame vs DataFrame
 
-Glue exposes a `DynamicFrame` on top of [[Apache Spark|Spark]]'s `DataFrame`. Differences:
+Glue exposes a `DynamicFrame` on top of Spark's `DataFrame`. Differences:
 
 - **DynamicFrame** is schema-flexible — handles inconsistent schemas across records (a Glue-specific concept).
 - **DataFrame** is standard Spark — strict schema, faster for typed operations.
@@ -36,7 +36,7 @@ dyf2 = DynamicFrame.fromDF(df, glueContext, "result")
 
 ## Glue Data Catalog
 
-Job inputs/outputs reference tables in the Glue Data Catalog (a [[Hive]] metastore). Crawlers populate the catalog by scanning [[S3]] paths and inferring schema. [[Athena Query Patterns|Athena]], [[Redshift Spectrum]], and [[EMR]] all read the same catalog — single source of truth.
+Job inputs/outputs reference tables in the Glue Data Catalog (a Hive metastore). Crawlers populate the catalog by scanning [[S3]] paths and inferring schema. [[Athena Query Patterns|Athena]], Redshift Spectrum, and [[EMR]] all read the same catalog — single source of truth.
 
 ## Job parameters
 
@@ -66,7 +66,7 @@ AWS publishes a Glue [[Docker]] image (`amazon/aws-glue-libs`). Mount your scrip
 
 - **DPU sizing** — too few DPUs = slow, too many = wasted spend. Start at 5 G.1X for medium jobs, profile, adjust.
 - **Small files** — writing one file per partition per record creates millions of objects. Use `coalesce()` or `repartition()` before write.
-- **Schema drift** — a new column in the source breaks downstream readers if the catalog isn't updated. Crawl after every load, or use [[schema evolution]]-tolerant formats.
+- **Schema drift** — a new column in the source breaks downstream readers if the catalog isn't updated. Crawl after every load, or use schema evolution-tolerant formats.
 - **Cost surprises** — Glue charges per DPU-hour. A misconfigured job left running burns money. Set timeouts.
 
 ## See also

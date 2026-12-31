@@ -24,7 +24,7 @@ A basic network interface functionality provided by [AWS](Cloud%20Computing/AWS/
 High networking performance used for higher bandwidth.
 
 ### Elastic Fabric Adapter (EFA)
-For high performance Computing ([HPC](HPC)) instances with tightly coupled application/instances.
+For high performance Computing (HPC) instances with tightly coupled application/instances.
 
 ## Their Differences
 

@@ -7,7 +7,7 @@ date modified: 2026-04-29
 
 #cloudflare #waf #owasp #security #claude-curated
 
-Cloudflare's Web Application Firewall inspects HTTP requests at the edge and applies managed rulesets, custom rules, and rate-limit rules. It evaluates rules in a defined phase order and either blocks, challenges, logs, or skips matching traffic. Functionally analogous to [[AWS WAF]] but bundled with Cloudflare's reverse proxy.
+Cloudflare's Web Application Firewall inspects HTTP requests at the edge and applies managed rulesets, custom rules, and rate-limit rules. It evaluates rules in a defined phase order and either blocks, challenges, logs, or skips matching traffic. Functionally analogous to [[Cloud Computing/AWS/Security & Identity/WAF|AWS WAF]] but bundled with Cloudflare's reverse proxy.
 
 ## OWASP Core Rule Set (CRS)
 
@@ -119,7 +119,7 @@ Custom Rules execute **before** Managed Rulesets, so they can `skip` managed rul
 - [[Threat Analysis]]
 - [[Vulnerability]]
 - [[Rate Limiting]]
-- [[AWS WAF]]
+- [[Cloud Computing/AWS/Security & Identity/WAF|AWS WAF]]
 - [[SIEM]]
 - [[Cloudflare for SaaS]]
 - [[Cloudflare Terraform Provider Pitfalls]]

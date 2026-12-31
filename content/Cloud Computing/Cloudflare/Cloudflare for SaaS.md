@@ -7,7 +7,7 @@ date modified: 2026-04-29
 
 #cloudflare #saas #ssl #dns #claude-curated
 
-Cloudflare for SaaS (formerly SSL for SaaS) lets a SaaS provider serve traffic on hostnames their **customers** own. Customers point their domain (e.g. `app.customer.example`) at the SaaS platform, Cloudflare provisions and manages [[TLS]] certificates for those hostnames, and proxies traffic to the SaaS origin.
+Cloudflare for SaaS (formerly SSL for SaaS) lets a SaaS provider serve traffic on hostnames their **customers** own. Customers point their domain (e.g. `app.customer.example`) at the SaaS platform, Cloudflare provisions and manages TLS certificates for those hostnames, and proxies traffic to the SaaS origin.
 
 ## Custom Hostnames vs Custom Domains
 
@@ -16,7 +16,7 @@ Cloudflare for SaaS (formerly SSL for SaaS) lets a SaaS provider serve traffic o
 | Custom Domain | SaaS provider | Provider's Cloudflare zone | The provider's own zones (e.g. `saas.example`) |
 | Custom Hostname | Customer | Attached to provider's SaaS-enabled zone | A third-party hostname (e.g. `learn.customer.example`) routed to the provider |
 
-A custom hostname is a record on the **SaaS provider's** zone that authorizes Cloudflare to serve traffic for the customer's hostname. The customer never gets access to the provider's Cloudflare account; they only point [[DNS]].
+A custom hostname is a record on the **SaaS provider's** zone that authorizes Cloudflare to serve traffic for the customer's hostname. The customer never gets access to the provider's Cloudflare account; they only point [[Networking/DNS|DNS]].
 
 ## The Fallback Origin
 
@@ -38,10 +38,10 @@ Two distinct TXT records are involved. They serve different purposes and are oft
 
 ### 1. Certificate Validation TXT (`_acme-challenge`)
 
-- Used by the CA (Let's Encrypt or Google Trust Services) to prove control of the hostname under the **[[ACME]]** protocol (RFC 8555).
+- Used by the CA (Let's Encrypt or Google Trust Services) to prove control of the hostname under the **ACME** protocol (RFC 8555).
 - Record name: `_acme-challenge.<hostname>`
 - Value rotates on every renewal.
-- Required *every* renewal cycle unless the customer uses a [[CNAME]] delegation: `_acme-challenge.app.customer.example -> _acme-challenge.app.customer.example.<saas-zone>`
+- Required *every* renewal cycle unless the customer uses a CNAME delegation: `_acme-challenge.app.customer.example -> _acme-challenge.app.customer.example.<saas-zone>`
 
 ### 2. Hostname Pre-Validation TXT
 
@@ -84,13 +84,13 @@ Cloudflare can be configured to attempt both, falling back automatically. Each C
 
 ## See also
 
-- [[DNS]]
+- [[Networking/DNS|DNS]]
 - [[Cloudflare Plans]]
 - [[Cloudflare Terraform Provider Pitfalls]]
 - [[Cyber Security]]
 - [[Apex Domain Limitations]]
 - [[TLS Certificate Authorities]]
-- [[Cloudflare WAF]]
+- [[Cloud Computing/Cloudflare/Cloudflare WAF|Cloudflare WAF]]
 - [[Monitoring Cloudflare Security Events]]
 - [[Cloud Networking]]
 

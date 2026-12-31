@@ -1,7 +1,7 @@
 # IAM
 #cloud #Azure 
 
-Allows you to access and assign role to users in [[Azure]] Similar to AWS [IAM](Cloud%20Computing/AWS/Security%20&%20Identity/IAM.md) It is based on [[RBAC]]. 
+Allows you to access and assign role to users in [[Azure]] Similar to AWS [IAM](Cloud%20Computing/AWS/Security%20&%20Identity/IAM.md) It is based on RBAC. 
 
 There are two types of roles:
 

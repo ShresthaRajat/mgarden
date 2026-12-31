@@ -8,7 +8,7 @@ date modified: Monday, July 10th 2023, 12:40:43 am
 ---
 #aws #cli
 
-A [CLI](CLI) tool by [AWS](Cloud%20Computing/AWS/AWS.md) to control aws resources via command line. It requires user credentials to perform actions to the account in which the credentials are valid and authorized to perform equivalent console based actions.
+A CLI tool by [AWS](Cloud%20Computing/AWS/AWS.md) to control aws resources via command line. It requires user credentials to perform actions to the account in which the credentials are valid and authorized to perform equivalent console based actions.
 
 Lets users interact with AWS form a command line.
 The CLI is installed via a Python Script.

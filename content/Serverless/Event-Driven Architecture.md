@@ -14,15 +14,15 @@ Event-driven architecture (EDA) decouples producers from consumers via an asynch
 - **Command** — an instruction to do something. "PlaceOrder". Has one logical handler.
 - **Producer** — emits events without knowing who consumes them.
 - **Consumer** — subscribes to events of interest.
-- **[[Choreography]]** — services react to each other's events; no central coordinator. Loosely coupled, harder to reason about end-to-end.
-- **[[Orchestration]]** — a coordinator (e.g. [[Step Functions]]) drives the workflow explicitly. Easier to observe, more centralised.
+- **Choreography** — services react to each other's events; no central coordinator. Loosely coupled, harder to reason about end-to-end.
+- **Orchestration** — a coordinator (e.g. [[Serverless/Step Functions|Step Functions]]) drives the workflow explicitly. Easier to observe, more centralised.
 
 Most real systems mix both — choreography between bounded contexts, orchestration within one.
 
 ## AWS primitives
 
 ### EventBridge
-A managed event bus. Producers `PutEvents`; rules pattern-match on the event payload and route to targets ([[AWS Lambda|Lambda]], [[SQS]], [[Step Functions]], [[Kinesis]], HTTP endpoints, cross-account buses). Features:
+A managed event bus. Producers `PutEvents`; rules pattern-match on the event payload and route to targets ([[AWS Lambda|Lambda]], [[SQS]], [[Serverless/Step Functions|Step Functions]], [[Kinesis]], HTTP endpoints, cross-account buses). Features:
 
 - **Schemas** — auto-discovery and a registry; generate code bindings.
 - **Archives & replay** — record events, replay them later for backfills or debugging.
@@ -41,11 +41,11 @@ Pull-based queues. A consumer polls for messages, processes them, and deletes th
 Key tunables: **visibility timeout** (how long a message is hidden from other consumers after receive), **long polling** (`ReceiveMessageWaitTimeSeconds` — wait up to 20 s for a message rather than spinning), **batch size**.
 
 ### Kinesis Data Streams
-Ordered, partitioned, replayable streams. Producers write records to **shards**; the partition key picks the shard. Consumers checkpoint their position. Records persist for 24 hours by default (extendable to 365 days). Use when ordering within a partition matters and replay is required — clickstreams, IoT telemetry, change-data-capture ([[CDC]]).
+Ordered, partitioned, replayable streams. Producers write records to **shards**; the partition key picks the shard. Consumers checkpoint their position. Records persist for 24 hours by default (extendable to 365 days). Use when ordering within a partition matters and replay is required — clickstreams, IoT telemetry, change-data-capture (CDC).
 
 ## Fan-out pattern
 
-A canonical EDA pattern: **SNS → multiple SQS subscribers**. The publisher writes once to SNS; each consumer team owns its own queue with its own visibility timeout, retries, and [[DLQ]]. New subscribers can be added without touching the producer.
+A canonical EDA pattern: **SNS → multiple SQS subscribers**. The publisher writes once to SNS; each consumer team owns its own queue with its own visibility timeout, retries, and DLQ. New subscribers can be added without touching the producer.
 
 ```
 Producer → SNS topic → SQS A → Service A
@@ -68,7 +68,7 @@ A DLQ implies a **retry budget**: how many attempts before giving up. Set `maxRe
 
 ## Idempotency
 
-Because most AWS messaging is at-least-once, **consumers must be [[idempotency|idempotent]]**. Strategies:
+Because most AWS messaging is at-least-once, **consumers must be idempotent**. Strategies:
 
 - **Idempotency key** — include a unique ID per logical event; the consumer records processed IDs (DynamoDB with TTL works well).
 - **Conditional writes** — `PutItem` with `ConditionExpression: attribute_not_exists(id)`.
@@ -79,8 +79,8 @@ The AWS Lambda Powertools library ships an idempotency utility that handles the 
 ## See also
 
 - [[AWS Lambda]]
-- [[Step Functions]]
-- [[API Gateway]]
+- [[Serverless/Step Functions|Step Functions]]
+- [[Serverless/API Gateway|API Gateway]]
 - [[Serverless Cost Models]]
 
 ## References

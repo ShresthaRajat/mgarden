@@ -6,27 +6,27 @@ date modified: 2026-04-29
 ---
 #networking #claude-curated
 
-A **Certificate Authority (CA)** issues digital certificates that bind a domain (or other identity) to a public key. The certificate is signed by a key whose root is pre-trusted by browsers and operating systems. When a client connects over [[TLS]], it validates the chain back to a root it already trusts, and only then encrypts traffic with the server's public key.
+A **Certificate Authority (CA)** issues digital certificates that bind a domain (or other identity) to a public key. The certificate is signed by a key whose root is pre-trusted by browsers and operating systems. When a client connects over TLS, it validates the chain back to a root it already trusts, and only then encrypts traffic with the server's public key.
 
 ## Public vs private CAs
 
 - **Public CAs** issue certificates for names on the public internet, and their root keys ship in browser/OS trust stores.
-- **Private CAs** (such as [[AWS Private CA]], HashiCorp Vault PKI, internal Active Directory CS) issue certificates trusted only by systems explicitly configured to trust them. Used for internal service-to-service traffic, mutual TLS ([[mTLS]]), and devices not on the public internet.
+- **Private CAs** (such as AWS Private CA, HashiCorp Vault PKI, internal Active Directory CS) issue certificates trusted only by systems explicitly configured to trust them. Used for internal service-to-service traffic, mutual TLS (mTLS), and devices not on the public internet.
 
 ## Free vs paid public CAs
 
-Historically all public certificates were paid. The introduction of **[[Let's Encrypt]]** in 2015 changed the economics by making domain-validated (DV) certificates free and automatable.
+Historically all public certificates were paid. The introduction of **Let's Encrypt** in 2015 changed the economics by making domain-validated (DV) certificates free and automatable.
 
 ### Free public CAs
 
-- **Let's Encrypt** — the most widely used free public CA, run by the Internet Security Research Group (ISRG). Issues 90-day DV certificates over the **[[ACME]]** protocol. Auto-renewal is expected; humans should not be in the loop after initial setup.
-- **[[Google Trust Services]]** — also free, also ACME, also 90-day cycle. Backed by Google's infrastructure. Functionally interchangeable with Let's Encrypt for most use cases.
-- **[[ZeroSSL]]** — free for non-commercial use, ACME-compatible.
+- **Let's Encrypt** — the most widely used free public CA, run by the Internet Security Research Group (ISRG). Issues 90-day DV certificates over the **ACME** protocol. Auto-renewal is expected; humans should not be in the loop after initial setup.
+- **Google Trust Services** — also free, also ACME, also 90-day cycle. Backed by Google's infrastructure. Functionally interchangeable with Let's Encrypt for most use cases.
+- **ZeroSSL** — free for non-commercial use, ACME-compatible.
 - **Buypass Go SSL** — another ACME-based free CA option.
 
 ### Paid public CAs
 
-[[DigiCert]], [[Sectigo]], GoDaddy, Entrust, GlobalSign, and others sell certificates that include:
+DigiCert, Sectigo, GoDaddy, Entrust, GlobalSign, and others sell certificates that include:
 
 - **Organisation Validation (OV)** — CA verifies the requesting organisation exists.
 - **Extended Validation (EV)** — heavier vetting; historically rendered as a green bar in browsers, though modern browsers no longer display this distinctly.
@@ -68,7 +68,7 @@ Both are free, both use ACME, both issue 90-day certificates, both have high upt
 
 - **Issuance reliability**: Let's Encrypt has had several notable outages and rate-limit incidents over the years. Diversification across two CAs is a defensive posture some teams adopt.
 - **Rate limits**: Let's Encrypt enforces per-account and per-domain rate limits. Google Trust Services has its own.
-- **CA-pinning** (CAA records): the `CAA` [[DNS]] record restricts which CAs can issue for your domain. Set this carefully if you list only one CA. Consider [[DNSSEC]] to protect those DNS answers.
+- **CA-pinning** (CAA records): the `CAA` [[Networking/DNS|DNS]] record restricts which CAs can issue for your domain. Set this carefully if you list only one CA. Consider DNSSEC to protect those DNS answers.
 - **Failover**: production-critical services sometimes configure clients (e.g. cert-manager, lego) with multiple ACME issuers and fall back automatically.
 
 Some [[Cloudflare for SaaS]] workflows prefer one CA over the other based on ACME issuance stability for high-volume customer domain onboarding.
@@ -106,7 +106,7 @@ A self-signed cert is one where the issuer is also the subject — there is no t
 
 ## See also
 
-- [[DNS]]
+- [[Networking/DNS|DNS]]
 - [[Apex Domain Limitations]]
 - [[Networking]]
 - [[Cloudflare for SaaS]]

@@ -8,9 +8,9 @@ what does waf do# Kubernetes
 
 #kubernetes #cloud-native #microservices #containers
 
-An opensource Container Management or Container **Orchestration tool** which basically automates the operations related to [Containers]. Basic usage of kubernetes is to automate [container](container) deployment, auto-scaling, operating, and managing it. In most cases it works by running [Docker](Microservice%20Architecture/Docker/Docker.md) containers on top of [Docker - Daemon](Microservice%20Architecture/Docker/Docker%20-%20Daemon.md) setup on top of nodes in the cluster. Often deployed alongside [[CICD]] pipelines and managed with [[GitOps]] practices.
+An opensource Container Management or Container **Orchestration tool** which basically automates the operations related to [Containers]. Basic usage of kubernetes is to automate container deployment, auto-scaling, operating, and managing it. In most cases it works by running [Docker](Microservice%20Architecture/Docker/Docker.md) containers on top of [Docker - Daemon](Microservice%20Architecture/Docker/Docker%20-%20Daemon.md) setup on top of nodes in the cluster. Often deployed alongside CICD pipelines and managed with [[GitOps]] practices.
 
-It is developed by google and is later donated to CNCF. It is fully opensource and is made using [golang](golang). Kubernetes is often abbreviated as **K8s**.
+It is developed by google and is later donated to CNCF. It is fully opensource and is made using golang. Kubernetes is often abbreviated as **K8s**.
 
 ![Pasted image 20221016000801](Attachments/Pasted%20image%2020221016000801.png)
 

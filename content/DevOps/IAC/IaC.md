@@ -8,11 +8,11 @@ date modified: Monday, July 10th 2023, 12:40:42 am
 ---
 #devops #IaC 
 
-Infrastructure as Code is the practice of provisioning and managing infrastructure through declarative configuration files. Closely related practices include [[GitOps]] and [[CICD]] for change automation, and tools like [[Packer]] for image baking.
+Infrastructure as Code is the practice of provisioning and managing infrastructure through declarative configuration files. Closely related practices include [[GitOps]] and CICD for change automation, and tools like [[Packer]] for image baking.
 
 [Terraform](DevOps/IAC/Terraform/Terraform.md)
 [Terragrunt](DevOps/IAC/Terraform/Terragrunt.md)
 [CloudFormation](Cloud%20Computing/AWS/Application%20Integration/CloudFormation.md)
-[ARM templates](ARM%20templates)
-[Bicep](Bicep)
-[Pulumi](Pulumi)
+[ARM templates](Cloud%20Computing/Azure/ARM%20Templates.md)
+Bicep
+Pulumi

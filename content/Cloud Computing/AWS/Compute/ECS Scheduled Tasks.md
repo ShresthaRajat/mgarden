@@ -12,7 +12,7 @@ date modified: 2026-04-29
 
 ### EventBridge Rules + RunTask target
 
-The original mechanism. An [[EventBridge]] **rule** with a schedule expression triggers `ecs:RunTask` against a cluster. The rule needs an [[IAM]] role that EventBridge assumes to call RunTask, and that role needs `iam:PassRole` for the task's execution and task roles (see [[ECS Task Roles vs Execution Roles]]).
+The original mechanism. An [[EventBridge]] **rule** with a schedule expression triggers `ecs:RunTask` against a cluster. The rule needs an [[Cloud Computing/AWS/Security & Identity/IAM|IAM]] role that EventBridge assumes to call RunTask, and that role needs `iam:PassRole` for the task's execution and task roles (see [[ECS Task Roles vs Execution Roles]]).
 
 ```text
 EventBridge rule (cron) → RunTask target → ECS task starts
@@ -20,7 +20,7 @@ EventBridge rule (cron) → RunTask target → ECS task starts
 
 This works fine but EventBridge Rules are coupled to the default event bus and have account-level quotas. They also do not have first-class retry, dead-letter, or flexible time windows.
 
-### [[EventBridge Scheduler]]
+### EventBridge Scheduler
 
 A newer service (launched late 2022). EventBridge **Scheduler** is purpose-built for scheduled invocations and is the recommended choice for new use cases. It supports:
 
@@ -87,7 +87,7 @@ Lambda wins when:
 Scheduled tasks can run on:
 
 - **[[Fargate]]** — pay per task per second.
-- **[[Fargate Spot]]** — up to ~70% discount, with the catch that AWS can reclaim with 2-minute notice. Ideal for [[idempotency|idempotent]], restartable scheduled jobs (nightly reports, batch backfills).
+- **Fargate Spot** — up to ~70% discount, with the catch that AWS can reclaim with 2-minute notice. Ideal for idempotent, restartable scheduled jobs (nightly reports, batch backfills).
 - **[[EC2]]** — if you already run EC2 capacity for services and want to soak up spare cycles.
 
 The capacity provider strategy is set on the task or on the cluster default. For a nightly batch that can tolerate a restart, `FARGATE_SPOT` weight 1 with `FARGATE` weight 0 (or low) is typical.
@@ -105,7 +105,7 @@ A task that doubles its output silently because of a duplicate fire is a bug —
 ## Operational concerns
 
 - **RunTask is async.** A scheduled fire that fails to *start* a task (e.g. capacity, ENI exhaustion, IAM error) does not auto-retry under EventBridge Rules. EventBridge Scheduler does retry. Either way, monitor `FailedInvocations`.
-- **Logs.** Each task run is a separate ECS task with its own log stream. [[CloudWatch Logs]] Insights or a log aggregator is necessary to follow runs over time.
+- **Logs.** Each task run is a separate ECS task with its own log stream. CloudWatch Logs Insights or a log aggregator is necessary to follow runs over time.
 - **Concurrency.** Two cron expressions firing close together can launch overlapping tasks. If the work cannot run concurrently, build the lock or use a single schedule.
 - **Cost monitoring.** A scheduled task that misbehaves and runs for hours instead of minutes is invisible without per-task cost tracking. Set task `timeout` and [[CloudWatch]] alarms on `RunningTaskCount`.
 
@@ -124,7 +124,7 @@ Both can coexist during cutover.
 - [[ECS]]
 - [[Fargate]]
 - [[AWS Lambda]]
-- [[Step Functions]]
+- [[Cloud Computing/AWS/Compute/Step Functions|Step Functions]]
 - [[Event-Driven Architecture]]
 - [[ECS Task Roles vs Execution Roles]]
 - [[ECR Push Patterns]]

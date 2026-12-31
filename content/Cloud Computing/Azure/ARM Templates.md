@@ -3,7 +3,7 @@
 
 It is a [IaC](DevOps/IAC/IaC.md) capability Provided by [[Azure]]. These are Declarative JSON files that define azure resources. It will have all of the benifits of IaC similar to [Terraform](DevOps/IAC/Terraform/Terraform.md). 
 
-[[Azure Blueprints]] establishes the relationship between templates and resources
+Azure Blueprints establishes the relationship between templates and resources
 
 
 

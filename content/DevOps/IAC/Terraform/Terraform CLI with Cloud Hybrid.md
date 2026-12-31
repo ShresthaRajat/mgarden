@@ -12,7 +12,7 @@ Most day-to-day [[Terraform]] Cloud (TFC) work happens through VCS-driven runs: 
 
 A TFC workspace runs in one of two execution modes:
 
-- **Remote** (default) — `terraform plan`/`apply` runs on TFC's workers. The CLI uploads a snapshot of the configuration and streams output back. [[state file|State]] stays in TFC.
+- **Remote** (default) — `terraform plan`/`apply` runs on TFC's workers. The CLI uploads a snapshot of the configuration and streams output back. State stays in TFC.
 - **Local** (`execution_mode = local`) — TFC still owns the state and variables, but the run executes on the developer's machine. The CLI fetches state, runs locally, pushes state back. Locking still works.
 
 Local mode is useful when the run needs network access TFC's workers don't have (a private VPN, an on-prem registry, a network appliance) or when iterating quickly on a long plan and you don't want to wait in the run queue.
@@ -36,7 +36,7 @@ The CLI command imports one resource at a time and writes to state immediately. 
 Remove a resource from state without destroying the underlying infra. Use cases:
 
 - A resource was deleted out of band; state still references it; `apply` keeps trying to reconcile a ghost. See [[Terraform State Drift]].
-- A resource is being moved to another [[modules|module]] or [[workspaces|workspace]]; `state rm` from the source, then re-import in the target.
+- A resource is being moved to another module or workspace; `state rm` from the source, then re-import in the target.
 - A resource was created in the wrong workspace and you need to disown it.
 
 ```
@@ -51,7 +51,7 @@ Apply changes to a single resource (or module) instead of the whole graph.
 terraform apply -target=aws_lambda_function.api
 ```
 
-Useful when the global plan has unrelated [[drift detection|drift]] you don't want to handle yet, or when a long plan is blocked on something irrelevant. HashiCorp explicitly calls this an exceptional-case tool — use it, document it, then run a full apply afterwards to catch up.
+Useful when the global plan has unrelated drift you don't want to handle yet, or when a long plan is blocked on something irrelevant. HashiCorp explicitly calls this an exceptional-case tool — use it, document it, then run a full apply afterwards to catch up.
 
 ### `terraform taint` (deprecated)
 
@@ -73,14 +73,14 @@ terraform login
 
 This opens a browser, prompts you to generate a user token, and writes it to `~/.terraform.d/credentials.tfrc.json`. Subsequent CLI commands against any workspace in that organisation use the token automatically.
 
-For [[CI/CD|CI]] runners use a team API token (or a workspace-scoped token) and inject it via `TF_TOKEN_app_terraform_io=<token>` rather than running `terraform login` in a non-interactive context. Apply [[Least Privileges|least privileges]] when scoping the token.
+For CI runners use a team API token (or a workspace-scoped token) and inject it via `TF_TOKEN_app_terraform_io=<token>` rather than running `terraform login` in a non-interactive context. Apply [[Least Privileges|least privileges]] when scoping the token.
 
 ## The risk of CLI bypass
 
 Every operation that goes through the TFC web UI or VCS-driven run is reviewed, logged, and policy-checked. Every operation that goes through the CLI bypasses:
 
 - PR review (no diff for a teammate to read)
-- [[Sentinel]] / [[OPA]] policy gates (these only run on remote runs)
+- Sentinel / OPA policy gates (these only run on remote runs)
 - The run history that auditors look at later
 - Slack notifications and other run-event hooks
 

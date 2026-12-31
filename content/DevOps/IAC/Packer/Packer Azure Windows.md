@@ -8,7 +8,7 @@ date modified: Monday, July 10th 2023, 12:40:42 am
 ---
 #cloud #azure #hasicorp #IaC #terraform #windows 
 
-This example uses the json format packer file to create a VM Image in [Azure](Cloud%20Computing/Azure/Azure.md) through [Packer](DevOps/IAC/Packer/Packer.md). This demo builds an [Windows](Windows) Image and installs IIS server.
+This example uses the json format packer file to create a VM Image in [Azure](Cloud%20Computing/Azure/Azure.md) through [Packer](DevOps/IAC/Packer/Packer.md). This demo builds an Windows Image and installs IIS server.
 
 1. Create a resource group
 2. Create azure credentials and set it in your cli 

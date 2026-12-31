@@ -7,7 +7,7 @@ date modified: 2026-04-29
 
 #cloudflare #security #monitoring #observability #claude-curated
 
-Cloudflare's edge sees every request before the origin does, making it the highest-signal location to spot attacks. The Security Events dashboard (formerly Firewall Events) and [[Logpush]] are the primary tools for surfacing and acting on attacker behavior.
+Cloudflare's edge sees every request before the origin does, making it the highest-signal location to spot attacks. The Security Events dashboard (formerly Firewall Events) and Logpush are the primary tools for surfacing and acting on attacker behavior.
 
 ## Security Events Dashboard
 
@@ -35,7 +35,7 @@ Useful filters when triaging events:
 | **User-Agent** | Empty UA, library defaults (`python-requests/`, `curl/`, `Go-http-client/`), or known scanner UAs (`sqlmap`, `nikto`, `masscan`). |
 | **Request URI** | Probing for known vulnerable paths (`/.env`, `/wp-admin`, `/phpmyadmin`, `/.git/config`). |
 | **Volume per IP / per ASN** | Bursts of identical requests across many IPs in one AS = botnet. |
-| **JA3 / JA4 fingerprint** (Enterprise) | [[TLS]]-level fingerprints survive UA rotation and reveal automated clients. |
+| **JA3 / JA4 fingerprint** (Enterprise) | TLS-level fingerprints survive UA rotation and reveal automated clients. |
 | **Rule ID hit pattern** | A spread across CRS sub-rules = generic scanner. Repeats on one rule = targeted exploit attempt. |
 
 ## Bot Management Insights
@@ -116,7 +116,7 @@ Surgical rules targeting specific attack signatures:
   -> Action: Managed Challenge
 ```
 
-See [[Cloudflare WAF]] for rule design patterns.
+See [[Cloud Computing/Cloudflare/Cloudflare WAF|Cloudflare WAF]] for rule design patterns.
 
 ### 5. Rate-Limit Rules
 
@@ -175,7 +175,7 @@ Push everything to S3/R2 for 1–2 years (cheap), and a filtered subset (firewal
 
 ## Operational Practices
 
-- **Set up an alert on `action = block` rate spikes** — a 10x increase usually means either an attack or a broken rule. Define thresholds tied to your [[SLO]]/[[SLI]].
+- **Set up an alert on `action = block` rate spikes** — a 10x increase usually means either an attack or a broken rule. Define thresholds tied to your SLO/[[SLI]].
 - **Alert on `challenge_solve_rate` drops** for Bot Management — solved challenges falling means humans are being challenged, indicating false positives.
 - **Weekly review** of top-N rule IDs, source ASNs, and blocked URIs. Patterns emerge over time.
 - **Correlate Cloudflare events with origin logs** via the **Ray ID** (`cf-ray` header). Links edge action to origin behavior.
@@ -183,7 +183,7 @@ Push everything to S3/R2 for 1–2 years (cheap), and a filtered subset (firewal
 
 ## See also
 
-- [[Cloudflare WAF]]
+- [[Cloud Computing/Cloudflare/Cloudflare WAF|Cloudflare WAF]]
 - [[Cloudflare Plans]]
 - [[Cyber Security]]
 - [[OWASP]]
@@ -191,7 +191,7 @@ Push everything to S3/R2 for 1–2 years (cheap), and a filtered subset (firewal
 - [[Threat Analysis]]
 - [[SIEM]]
 - [[SOAR]]
-- [[Logpush]]
+- Logpush
 - [[Rate Limiting]]
 - [[CloudTrail Auditing]]
 - [[CloudWatch Alarms SLO Driven]]

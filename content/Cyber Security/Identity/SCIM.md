@@ -6,7 +6,7 @@ date modified: 2026-04-29
 ---
 #cyber-security #identity #provisioning #claude-curated
 
-System for Cross-domain Identity Management — a standard protocol (RFC 7643/7644) for provisioning and [[deprovisioning]] users and groups across SaaS applications. SCIM replaces fragile per-app integrations like nightly CSV imports, ad-hoc admin scripts, and bespoke directory-sync code with a single well-defined REST contract.
+System for Cross-domain Identity Management — a standard protocol (RFC 7643/7644) for provisioning and deprovisioning users and groups across SaaS applications. SCIM replaces fragile per-app integrations like nightly CSV imports, ad-hoc admin scripts, and bespoke directory-sync code with a single well-defined REST contract.
 
 ## Why SCIM exists
 
@@ -14,8 +14,8 @@ Before SCIM, every SaaS vendor invented its own user import format. Identity tea
 
 ## Roles
 
-- **Identity Provider (IdP)** — source of truth for user identity. Common ones: [[Okta]], [[Microsoft Entra ID]] (formerly [[Azure AD]]), [[OneLogin]], [[Google Workspace]], JumpCloud.
-- **[[Service Provider]] (SP)** — the SaaS app receiving user data. Implements SCIM endpoints; the IdP calls them.
+- **Identity Provider (IdP)** — source of truth for user identity. Common ones: Okta, [[AAD|Microsoft Entra ID]] (formerly [[AAD|Azure AD]]), OneLogin, Google Workspace, JumpCloud.
+- **Service Provider (SP)** — the SaaS app receiving user data. Implements SCIM endpoints; the IdP calls them.
 
 The IdP pushes changes to SPs. SCIM is generally a one-way sync from IdP to SP, though some SPs expose read endpoints for reconciliation.
 
@@ -32,7 +32,7 @@ A SCIM 2.0 service provider exposes a small set of REST endpoints under a base U
 | `/ResourceTypes` | Available resource types |
 | `/Bulk` | Optional bulk operations endpoint |
 
-Resources are [[JSON]], schema-driven, and identified by a stable `id` assigned by the SP. The IdP's view of the user is identified by `externalId`.
+Resources are JSON, schema-driven, and identified by a stable `id` assigned by the SP. The IdP's view of the user is identified by `externalId`.
 
 ## Operations
 
@@ -48,7 +48,7 @@ PATCH is the workhorse — IdPs use it for incremental changes like adding a use
 
 ## Authentication
 
-Bearer token is overwhelmingly the most common scheme. The IdP stores a long-lived token issued by the SP and includes it on every request. Some SPs offer [[OAuth]] 2.0 client credentials flow, but bearer tokens dominate in practice.
+Bearer token is overwhelmingly the most common scheme. The IdP stores a long-lived token issued by the SP and includes it on every request. Some SPs offer OAuth 2.0 client credentials flow, but bearer tokens dominate in practice.
 
 Token rotation requires coordination — the SP issues a new token, the operator pastes it into the IdP's connector config. There is no standard rotation handshake.
 
@@ -69,7 +69,7 @@ A leaver flow is the same in reverse, but with caveats below.
 This is where SCIM integrations most often go wrong.
 
 - **Soft delete vs hard delete** — most SPs implement DELETE as a soft delete: the user is deactivated (`active: false`) but the record remains. This preserves audit trails and user-owned content. If the IdP expects a hard delete, behaviour diverges silently.
-- **Group membership removal** — deactivating a user does not always remove them from groups. Group [[claims]] may still appear elsewhere. Some IdPs send a separate PATCH to strip group memberships before deactivating.
+- **Group membership removal** — deactivating a user does not always remove them from groups. Group claims may still appear elsewhere. Some IdPs send a separate PATCH to strip group memberships before deactivating.
 - **Token rotation** — rotating a bearer token without updating the IdP connector breaks sync silently. The IdP retries, fails, and provisioning queues stall. Monitoring should alert on prolonged provisioning failures. See also [[Rate Limiting]].
 - **Race conditions** — a user deactivated in the IdP while holding an active session on the SP may keep that session until it expires. SCIM does not revoke sessions; the SP must enforce session checks against current `active` state.
 - **Cascade behaviour** — what happens to user-owned data on deprovisioning? Is content reassigned to a manager, archived, or orphaned? SCIM says nothing about this; it is per-SP policy.
@@ -107,7 +107,7 @@ Hard to test in production. Useful tools:
 - [[JeP]]
 - [[Azure AD SSO Patterns]]
 - [[OAuth Redirect URL Management]]
-- [[just-in-time provisioning]]
+- just-in-time provisioning
 - [[CloudTrail Auditing]]
 - [[SIEM]]
 

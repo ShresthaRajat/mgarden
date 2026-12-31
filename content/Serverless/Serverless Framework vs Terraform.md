@@ -6,7 +6,7 @@ date modified: 2026-04-29
 ---
 #serverless #aws #iac #claude-curated
 
-Two of the most common ways to deploy serverless workloads on AWS. They optimise for different things: **Serverless Framework** is opinionated about [[AWS Lambda]] + [[API Gateway]] + their satellites; **[[Terraform]]** is a general-purpose infrastructure-as-code ([[IaC]]) tool that doesn't know or care what you're deploying.
+Two of the most common ways to deploy serverless workloads on AWS. They optimise for different things: **Serverless Framework** is opinionated about [[AWS Lambda]] + [[Serverless/API Gateway|API Gateway]] + their satellites; **[[Terraform]]** is a general-purpose infrastructure-as-code ([[IaC]]) tool that doesn't know or care what you're deploying.
 
 ## Serverless Framework
 
@@ -31,7 +31,7 @@ Strengths:
 - **Fast time-to-first-Lambda** — a typical "Lambda + API Gateway + [[DynamoDB]]" stack is a dozen lines of YAML.
 - **Packaging built in** — bundles Node modules, prunes dev dependencies, handles layers.
 - **Plugin ecosystem** — `serverless-offline` (local invocation), `serverless-esbuild` (bundling), `serverless-iam-roles-per-function`, etc.
-- **Per-function [[IAM]]** with a plugin (default is one shared role).
+- **Per-function [[Cloud Computing/AWS/Security & Identity/IAM|IAM]]** with a plugin (default is one shared role).
 
 Weaknesses:
 
@@ -56,7 +56,7 @@ resource "aws_lambda_function" "hello" {
 
 Strengths:
 
-- **One tool for everything** — Lambda, VPC, [[RDS]], GitHub repos, Datadog monitors, Cloudflare [[DNS]], all in the same workflow.
+- **One tool for everything** — Lambda, VPC, [[RDS]], GitHub repos, Datadog monitors, Cloudflare [[Networking/DNS|DNS]], all in the same workflow.
 - **Module ecosystem** — community modules cover most of AWS at a higher abstraction.
 - **Mature state model** — workspaces, remote state, locking, drift detection, `import` / `moved` blocks.
 - **No Node dependency** — single static binary.
@@ -70,7 +70,7 @@ Weaknesses:
 
 ## When teams pick which
 
-Teams reach for **Serverless Framework** (or [[AWS SAM]] / [[AWS CDK|CDK]]) when:
+Teams reach for **Serverless Framework** (or [[SAM|AWS SAM]] / [[Cloud Development Kit|CDK]]) when:
 
 - The system is mostly Lambda + API Gateway + DynamoDB.
 - The team is small and wants to ship without learning Terraform.
@@ -88,10 +88,10 @@ Teams reach for **Terraform** when:
 
 A common pattern in mature orgs:
 
-- **Terraform** owns shared/foundational infrastructure: VPCs, accounts, IAM baseline, RDS, [[KMS]], [[Route 53]], observability.
+- **Terraform** owns shared/foundational infrastructure: VPCs, accounts, IAM baseline, RDS, [[KMS]], [[Route53|Route 53]], observability.
 - **Serverless Framework / SAM / CDK** owns application stacks: the Lambdas, API Gateways, queues, and event rules that change with the application.
 
-The boundary is roughly *"infra that lives longer than any one application"* vs *"infra that ships with the app"*. The two layers reference each other through [[SSM Parameter Store]], CloudFormation exports, or Terraform remote state outputs.
+The boundary is roughly *"infra that lives longer than any one application"* vs *"infra that ships with the app"*. The two layers reference each other through SSM Parameter Store, CloudFormation exports, or Terraform remote state outputs.
 
 ## AWS SAM — the third option
 
@@ -105,9 +105,9 @@ A reasonable choice for AWS-only shops that want to avoid third-party tools.
 ## See also
 
 - [[AWS Lambda]]
-- [[API Gateway]]
+- [[Serverless/API Gateway|API Gateway]]
 - [[Serverless Cost Models]]
-- [[Step Functions]]
+- [[Serverless/Step Functions|Step Functions]]
 
 ## References
 

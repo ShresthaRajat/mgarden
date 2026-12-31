@@ -6,12 +6,12 @@ date modified: 2026-04-29
 ---
 #data #bigdata #aws #claude-curated
 
-[[S3]] is the de-facto storage layer for cloud data lakes — durable, infinitely scalable object store, with separate compute engines ([[Athena Query Patterns|Athena]], [[EMR]], [[Redshift Spectrum]], [[AWS Glue Jobs|Glue]]) reading directly from it. See also [[Data Lakes]] for the general concept.
+[[S3]] is the de-facto storage layer for cloud data lakes — durable, infinitely scalable object store, with separate compute engines ([[Athena Query Patterns|Athena]], [[EMR]], Redshift Spectrum, [[AWS Glue Jobs|Glue]]) reading directly from it. See also [[Data Lakes]] for the general concept.
 
 ## Why S3 for a data lake
 
 - **Decoupled storage and compute** — pay for each separately, scale independently.
-- **Open formats** — [[Parquet]], [[ORC]], [[Avro]] readable by any engine. No vendor lock-in like a [[Data Warehouse|warehouse]].
+- **Open formats** — Parquet, ORC, Avro readable by any engine. No vendor lock-in like a [[Data Warehouse|warehouse]].
 - **Lifecycle policies** — automatic tiering to cheaper storage for cold data.
 
 ## Storage classes for lifecycle
@@ -31,7 +31,7 @@ Typical pattern: keep last 90 days in Standard, transition to Glacier Instant fo
 
 ## Partitioning
 
-Lay data out so query engines can skip files based on the predicate. [[Hive]]-style [[partitioning]] is the convention:
+Lay data out so query engines can skip files based on the predicate. Hive-style partitioning is the convention:
 
 ```
 s3://bucket/events/year=2026/month=04/day=29/events-001.parquet
@@ -50,11 +50,11 @@ Pick partitions by what the queries filter on most (date is almost always one). 
 | ORC | Columnar, binary | Hive ecosystem, similar to Parquet |
 | Avro | Row-based, binary | Streaming, schema evolution friendly |
 
-For analytics, Parquet is the default. It compresses well (Snappy/Zstd), supports predicate pushdown, and is read natively by Athena/[[Apache Spark|Spark]]/DuckDB.
+For analytics, Parquet is the default. It compresses well (Snappy/Zstd), supports predicate pushdown, and is read natively by Athena/Spark/DuckDB.
 
 ## Schema evolution
 
-[[schema evolution|Schema drift]] is inevitable — new columns get added, types change. Strategies:
+Schema drift is inevitable — new columns get added, types change. Strategies:
 
 - **Glue Data Catalog** stores the table schema; crawlers detect new columns automatically (with caveats — type changes can break queries).
 - **Parquet handles additive changes** well — readers ignore unknown columns, missing columns return null.

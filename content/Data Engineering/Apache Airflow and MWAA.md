@@ -6,7 +6,7 @@ date modified: 2026-04-29
 ---
 #data #orchestration #aws #claude-curated
 
-[[Apache Airflow|Airflow]] is a workflow orchestrator. You define pipelines as code (Python), Airflow schedules them, runs each step, retries failures, exposes a UI to inspect what's running. [[MWAA]] (Managed Workflows for Apache Airflow) is AWS's hosted Airflow.
+Airflow is a workflow orchestrator. You define pipelines as code (Python), Airflow schedules them, runs each step, retries failures, exposes a UI to inspect what's running. MWAA (Managed Workflows for Apache Airflow) is AWS's hosted Airflow.
 
 ## DAGs
 
@@ -51,7 +51,7 @@ For one-off ETL on a single source, a Glue job is fine. The moment you have:
 
 - **Granular retries** — re-running a 10-min failed task beats re-running a 4-hour monolithic job.
 - **Parallelism** — 20 independent table extractions run in parallel as 20 tasks; in a single Glue job they'd often be sequential, or require Spark gymnastics.
-- **Resource matching** — task A is small Python ([[AWS Lambda|Lambda]] operator, ~free), task B is heavy [[Apache Spark|Spark]] (KubernetesPodOperator with 32 cores). Each task uses what it needs; the monolith uses the max for the duration.
+- **Resource matching** — task A is small Python ([[AWS Lambda|Lambda]] operator, ~free), task B is heavy Spark (KubernetesPodOperator with 32 cores). Each task uses what it needs; the monolith uses the max for the duration.
 
 ## MWAA specifics
 
@@ -68,7 +68,7 @@ Pricing is per environment-hour + worker-hour. A small environment is ~$0.50/hou
 - **Cold scheduler** — DAG parse times affect responsiveness; keep DAG files small.
 - **Worker autoscaling** is slower than [[Kubernetes|EKS]]; for spiky workloads consider self-hosting on EKS instead.
 - **Environment upgrades** are AWS-driven; minor Airflow version bumps may break custom operators.
-- **Connections / variables** stored in [[Secrets Manager]] via the Airflow secrets backend — handier than the metadata DB for cross-environment promotion.
+- **Connections / variables** stored in Secrets Manager via the Airflow secrets backend — handier than the metadata DB for cross-environment promotion.
 
 ## Operators worth knowing
 
@@ -82,7 +82,7 @@ Pricing is per environment-hour + worker-hour. A small environment is ~$0.50/hou
 
 ## Alternatives to consider
 
-- **AWS [[Step Functions]]** — simpler, AWS-native, no Python. Good when DAGs are small and AWS-only. Limited Python expressiveness.
+- **AWS [[Serverless/Step Functions|Step Functions]]** — simpler, AWS-native, no Python. Good when DAGs are small and AWS-only. Limited Python expressiveness.
 - **Dagster** — newer, more opinionated, asset-centric instead of task-centric.
 - **Prefect** — modern Python-first, also asset-centric.
 - **Self-hosted Airflow on EKS** — cheaper than MWAA at scale, more setup.

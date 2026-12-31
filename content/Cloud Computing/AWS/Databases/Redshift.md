@@ -24,7 +24,7 @@ We can fetch data from many places, like:
 ## Use cases
 - To perform complex queries on big data (structured and semi-structured data) with fast performance
 - For Frequently accessed data with consistent structured format. See [[Redshift vs S3+Parquet Data Lake]] for trade-offs.
-- S3 objects can be accessed wit [Spectrum](Spectrum)
+- S3 objects can be accessed wit Spectrum
 - Managed data warehouse solution with:
 	• Automated provisioning, configuration and patching
 	• Data durability with continuous backup to S3

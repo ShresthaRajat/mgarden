@@ -11,7 +11,7 @@ date modified: Monday, July 10th 2023, 12:40:42 am
 Threat is a potential negative action or event facilitated by a [[Vulnerability|vulnerability]] that results in an unwanted impact to a computer system or application
 
 There are different types of threats like:
-[Dictionary Attack](Dictionary%20Attack)
-[Disruptuve Attack](Disruptuve%20Attack)
-[Ransomware Attack](Ransomware%20Attack)
-[Data Breach](Data%20Breach)
+Dictionary Attack
+Disruptuve Attack
+Ransomware Attack
+Data Breach

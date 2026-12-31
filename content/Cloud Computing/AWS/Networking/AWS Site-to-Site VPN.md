@@ -7,7 +7,7 @@ date modified: Monday, July 10th 2023, 12:40:43 am
 #cloud #aws #networking 
 
 
-You can use and AWS an managed IPSec [VPN](VPN) From [AWS](Cloud%20Computing/AWS/AWS.md). It supports a static routes for BGP peering, a Customer Gateway will be used to connect customer site to a VPC uisng an VGW.
+You can use and AWS an managed IPSec VPN From [AWS](Cloud%20Computing/AWS/AWS.md). It supports a static routes for BGP peering, a Customer Gateway will be used to connect customer site to a VPC uisng an VGW.
 
 
 **VGW** is deployed with an AWS VPN (which is an managed IPSec Service). Then the VPN connection supports static routes/ BGP peering. The route tables in subnets are also pointed towards the VGW to make this setup work.

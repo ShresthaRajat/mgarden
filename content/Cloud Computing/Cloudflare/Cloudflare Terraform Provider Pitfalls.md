@@ -11,7 +11,7 @@ The Cloudflare [[Terraform]] provider (`cloudflare/cloudflare`) covers most of t
 
 ## 1. Unrelated Resource Recreation on Small Changes
 
-Editing one [[DNS]] record can show plans that destroy and recreate **logically unrelated** resources — WAF rules, IP allowlists, Custom Hostnames, even Page Rules. Common causes:
+Editing one [[Networking/DNS|DNS]] record can show plans that destroy and recreate **logically unrelated** resources — WAF rules, IP allowlists, Custom Hostnames, even Page Rules. Common causes:
 
 - **`for_each` over a list that lost or reordered an element.** When list-derived keys shift, every downstream resource keyed off the index is recreated.
 - **Computed attributes that drift.** Cloudflare returns timestamps, IDs, or normalized values that don't match the input — `terraform plan` flags this as a change.
@@ -35,7 +35,7 @@ Symptoms:
 
 **Mitigation:**
 
-- Treat the dashboard as **read-only** for any TF-managed resource. Enforce via [[IAM]] where possible, applying [[Least Privileges]].
+- Treat the dashboard as **read-only** for any TF-managed resource. Enforce via [[Cloud Computing/AWS/Security & Identity/IAM|IAM]] where possible, applying [[Least Privileges]].
 - For managed rulesets, define overrides explicitly in `cloudflare_ruleset` resources.
 - Run `terraform plan` on a schedule and alert on drift.
 
@@ -72,7 +72,7 @@ resource "cloudflare_ruleset" "waf_custom" {
 
 - The hostname's underlying ID can change when Cloudflare re-issues internally.
 - SSL validation status (`pending_validation` -> `active`) is a runtime state, not a config — Terraform cannot "wait" for it natively.
-- Customer-side DNS changes (CNAMEs going stale, [[ACME]] records removed) leave hostnames in `pending_deployment` indefinitely with no signal in Terraform.
+- Customer-side DNS changes (CNAMEs going stale, ACME records removed) leave hostnames in `pending_deployment` indefinitely with no signal in Terraform.
 
 **Mitigation:**
 
@@ -153,10 +153,10 @@ Run `terraform plan -detailed-exitcode` on a cron. Exit code `2` means drift —
 
 ## See also
 
-- [[Cloudflare WAF]]
+- [[Cloud Computing/Cloudflare/Cloudflare WAF|Cloudflare WAF]]
 - [[Cloudflare for SaaS]]
 - [[GitOps]]
-- [[DNS]]
+- [[Networking/DNS|DNS]]
 - [[Terraform]]
 - [[Terragrunt]]
 - [[Terraform State Drift]]

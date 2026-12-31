@@ -6,7 +6,7 @@ date modified: 2026-04-29
 ---
 #aws #ecs #ssm #security #claude-curated
 
-[[ECS Exec]] gives you `docker exec`-style access into a running [[ECS]] task without SSH, bastion hosts, or open inbound ports. It is built on [[SSM Session Manager]] — the agent inside the task brokers the session through the SSM control plane, no inbound network path required.
+ECS Exec gives you `docker exec`-style access into a running [[ECS]] task without SSH, bastion hosts, or open inbound ports. It is built on SSM Session Manager — the agent inside the task brokers the session through the SSM control plane, no inbound network path required.
 
 ## Why it exists
 
@@ -67,7 +67,7 @@ ECS Exec is auditable end-to-end. The pieces:
 - **[[CloudTrail]]** — `ExecuteCommand` API events with `requestParameters` containing cluster/task/container and the operator identity (user or assumed role).
 - **CloudTrail (SSM)** — `StartSession` events for the underlying SSM session. See [[CloudTrail Auditing]].
 - **Session content logging** — configure on the cluster (`executeCommandConfiguration`) to send keystrokes and command output to:
-  - [[CloudWatch Logs]] (with optional [[KMS]] encryption), or
+  - CloudWatch Logs (with optional [[KMS]] encryption), or
   - [[S3]] (with optional KMS encryption).
 - **Session Manager preferences** — at the SSM-document level, additional logging of every command in the session.
 
@@ -90,7 +90,7 @@ This pattern replaces "SSH bastion + tail audit logs" with a managed equivalent 
 
 ## Operational guardrails
 
-- Treat ECS Exec like sudo: scoped [[IAM]], not granted by default to engineers. Apply [[Least Privileges|least privilege]].
+- Treat ECS Exec like sudo: scoped [[Cloud Computing/AWS/Security & Identity/IAM|IAM]], not granted by default to engineers. Apply [[Least Privileges|least privilege]].
 - Wrap with a "break-glass" workflow that pages on use in production.
 - Disable Exec on services where the runtime should be immutable (anything regulatory) by setting `enableExecuteCommand: false` and denying `ecs:ExecuteCommand` in the task's resource policy.
 - Rotate the cluster's session-log encryption key and review log access policies during audits.

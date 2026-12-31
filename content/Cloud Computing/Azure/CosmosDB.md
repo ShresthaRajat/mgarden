@@ -8,7 +8,7 @@ date modified: Monday, July 10th 2023, 12:40:43 am
 ---
 #cloud #Azure #databases 
 
-Azure SQL Database is a high-performance, reliable, fully managed, and secure [relational database](relational%20database) based on the latest stable version of the [Microsoft SQL Server](Microsoft%20SQL%20Server) database engine provided by [Azure](Cloud%20Computing/Azure/Azure.md). 
+Azure SQL Database is a high-performance, reliable, fully managed, and secure relational database based on the latest stable version of the Microsoft SQL Server database engine provided by [Azure](Cloud%20Computing/Azure/Azure.md). 
 
 Azure Cosmos DB is flexible as it stores data in atom-record-sequence (ARS) format which is then abstracted and projected as an API, which you specify when you're creating your database. Your choices include [[SQL]], MongoDB, Cassandra, Tables, and Gremlin. This allows the user to keep the native API (i.e. no changes to the application code).
 

@@ -39,20 +39,20 @@ Cloud is basically someone else's computer. This practice abstracts away the hea
 
 [Azure](Cloud%20Computing/Azure/Azure.md)
 
-[GCP](GCP)
+GCP
 
-[Heroku](Heroku)
+Heroku
 
-[Digital Ocean](Digital%20Ocean)
+Digital Ocean
 
-[Linode](Linode)
+Linode
 
-[Gurka-host](Gurka-host)
+Gurka-host
 
-[Himalayan-hosts](Himalayan-hosts)
+Himalayan-hosts
 
-[Alibaba Cloud](Alibaba%20Cloud)
+Alibaba Cloud
 
-[Huawei Cloud](Huawei%20Cloud)
+Huawei Cloud
 
 

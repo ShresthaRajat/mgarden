@@ -6,13 +6,13 @@ date modified: 2026-04-29
 ---
 #aws #alb #networking #claude-curated
 
-Application Load Balancer ([[ALB]]) routes traffic to targets in a target group. The ALB only sends traffic to targets it considers **healthy**, and the definition of healthy is configurable per target group. Getting the health check wrong is one of the most common causes of avoidable outages and cascading failures.
+Application Load Balancer (ALB) routes traffic to targets in a target group. The ALB only sends traffic to targets it considers **healthy**, and the definition of healthy is configurable per target group. Getting the health check wrong is one of the most common causes of avoidable outages and cascading failures.
 
 ## Health check parameters
 
 | Parameter | What it controls |
 |---|---|
-| Protocol | HTTP, HTTPS, or [[gRPC]] |
+| Protocol | HTTP, HTTPS, or gRPC |
 | Path | URL path the ALB requests (HTTP/S only) |
 | Port | `traffic-port` (same port targets receive traffic on) or a fixed port |
 | HealthyThresholdCount | Consecutive successes before a target flips to healthy |
@@ -38,7 +38,7 @@ Many web frameworks reject requests whose `Host` header is not on an allowed lis
 Fixes:
 - Configure the framework to allow the target's IP or a wildcard for the health check path.
 - Use a path the framework serves before host validation (some frameworks have a pre-routing healthz).
-- On HTTPS health checks, [[SNI]] is set to the target's hostname; behaviour varies.
+- On HTTPS health checks, SNI is set to the target's hostname; behaviour varies.
 
 ### Slow start time
 
@@ -66,7 +66,7 @@ Default action:                        →  fixed 404
 
 Rules evaluate in priority order; first match wins.
 
-For [[TLS]], the ALB supports SNI with multiple [[ACM]] certificates on a single HTTPS listener (up to 25 certs by default, raisable). The client's SNI selects the right cert; the listener rule then routes by host. Wildcard certs (`*.example.com`) cover many tenants with one cert; per-tenant subject-alternative-name certs are an alternative when wildcards are not desirable.
+For TLS, the ALB supports SNI with multiple [[ACM]] certificates on a single HTTPS listener (up to 25 certs by default, raisable). The client's SNI selects the right cert; the listener rule then routes by host. Wildcard certs (`*.example.com`) cover many tenants with one cert; per-tenant subject-alternative-name certs are an alternative when wildcards are not desirable.
 
 Health checks are per **target group**, not per host. Each tenant target group has its own health check tuned to that tenant's deployment.
 
@@ -74,7 +74,7 @@ Health checks are per **target group**, not per host. Each tenant target group h
 
 - **HTTP** — plain text health check; the most common.
 - **HTTPS** — useful when the target only listens on HTTPS. ALB does not validate the target's certificate (which would be a chicken-and-egg problem with self-signed internal certs).
-- **gRPC** — health check uses the gRPC Health Checking Protocol (`grpc.health.v1.Health/Check`). Matcher uses [[gRPC]] status codes (`0` = OK).
+- **gRPC** — health check uses the gRPC Health Checking Protocol (`grpc.health.v1.Health/Check`). Matcher uses gRPC status codes (`0` = OK).
 
 ## Connection draining (deregistration delay)
 
@@ -95,14 +95,14 @@ Default 300 s. Reduce for short-request services to speed up deploys; raise for 
 ## See also
 
 - [[ELB]]
-- [[NLB]]
+- NLB
 - [[ECS]]
 - [[Fargate]]
 - [[ECS Task Roles vs Execution Roles]]
 - [[ECR Push Patterns]]
 - [[ECS Scheduled Tasks]]
 - [[ECS Exec Remote Sessions]]
-- [[Route 53]]
+- [[Route53|Route 53]]
 
 ## References
 

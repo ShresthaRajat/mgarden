@@ -6,7 +6,7 @@ date modified: 2026-04-29
 ---
 #dr #aws #multi-region #claude-curated
 
-Replicating data and traffic across AWS regions is the foundation of any [[Disaster Recovery Concept|DR]] strategy that needs to survive a region-scoped failure. The mechanics differ per service; the considerations (cost, consistency, [[failover]]) generalise.
+Replicating data and traffic across AWS regions is the foundation of any [[Disaster Recovery Concept|DR]] strategy that needs to survive a region-scoped failure. The mechanics differ per service; the considerations (cost, consistency, failover) generalise.
 
 ## RDS and Aurora
 
@@ -17,7 +17,7 @@ Replicating data and traffic across AWS regions is the foundation of any [[Disas
 - Replica can be promoted to primary on disaster (manual operation; not automatic).
 - Replication lag is typically seconds but spikes during heavy writes; [[RPO and RTO|RPO]] is "however far behind the replica is at the moment of failure".
 
-**[[Aurora Global Database]]**
+**Aurora Global Database**
 
 - Built for cross-region.
 - Sub-second replication lag using the [[Aurora]] storage layer (not logical).
@@ -39,7 +39,7 @@ S3 replication is one-way by default. For active-active S3, configure two-way re
 
 ## DynamoDB
 
-**[[DynamoDB Global Tables|Global Tables]]**
+**Global Tables**
 
 - Multi-region, multi-active across [[DynamoDB]] regions.
 - Writes accepted in any region; replicated to all others, typically within a second.
@@ -49,10 +49,10 @@ S3 replication is one-way by default. For active-active S3, configure two-way re
 
 ## Other services
 
-- **[[EBS]] snapshots** — copy across regions on demand or via [[AWS Backup]].
+- **[[EBS]] snapshots** — copy across regions on demand or via AWS Backup.
 - **[[EFS]]** — replication to another region (one-to-one, async).
-- **[[Secrets Manager]]** — multi-region secrets with replicated copies.
-- **[[ECR]]** — cross-region replication for container images.
+- **Secrets Manager** — multi-region secrets with replicated copies.
+- **ECR** — cross-region replication for container images.
 - **[[KMS]]** — multi-region keys for cross-region decryption without re-encrypt.
 
 ## Considerations
@@ -77,19 +77,19 @@ Inter-region round-trip is tens to hundreds of milliseconds. Designs that synchr
 
 ## Active-active vs active-passive
 
-**Active-passive** — primary region serves all traffic; secondary is a hot standby. [[failover|Failover]] is a deliberate cutover. Simpler, cheaper, but RTO = cutover time.
+**Active-passive** — primary region serves all traffic; secondary is a hot standby. Failover is a deliberate cutover. Simpler, cheaper, but RTO = cutover time.
 
 **Active-active** — both regions serve traffic concurrently. No cutover; failed region is removed from rotation. Higher cost, but RTO approaches zero. Requires:
 
 - Stateless or globally-replicated state.
 - Conflict resolution for any data that can be written in both regions.
-- Routing logic (latency-based, geolocation, or weighted [[DNS]]).
+- Routing logic (latency-based, geolocation, or weighted [[Networking/DNS|DNS]]).
 
 Most workloads should start active-passive and graduate only when the latency or RTO benefits justify the complexity. Active-active is not a free upgrade — it's a different architecture.
 
 ## Failover mechanics
 
-**[[Route 53]]**
+**[[Route53|Route 53]]**
 
 - Health checks ping the primary endpoint at intervals.
 - On failure, DNS records flip to the secondary (failover routing policy).
@@ -99,7 +99,7 @@ Most workloads should start active-passive and graduate only when the latency or
 **Manual cutover vs automatic**
 
 - Automatic failover — fast, but risks flapping and split-brain. Best for stateless tiers and managed services with built-in arbitration.
-- Manual cutover — operator decides, runs runbook, verifies. [[RTO]] bounded by human reaction time, but avoids unnecessary failovers and gives a chance to verify data integrity. Required for split-brain-prone systems (e.g. promoting a relational replica when the primary may still be alive). See [[Database Migration Patterns]] and [[AWS DMS]] for promotion mechanics.
+- Manual cutover — operator decides, runs runbook, verifies. [[RPO and RTO|RTO]] bounded by human reaction time, but avoids unnecessary failovers and gives a chance to verify data integrity. Required for split-brain-prone systems (e.g. promoting a relational replica when the primary may still be alive). See [[Database Migration Patterns]] and [[AWS DMS]] for promotion mechanics.
 
 The pragmatic answer is often automatic for the load balancer and CDN tier, manual for the database tier. See [[Multi-Failure Defence Patterns]] and [[AWS Backup vs PITR]] for the broader strategy.
 

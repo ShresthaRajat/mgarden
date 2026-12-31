@@ -13,7 +13,7 @@ A service from [AWS](Cloud%20Computing/AWS/AWS.md) to visualize the components o
 ![](Attachments/Pasted%20image%2020230325012856.png)
 
 
-• X-Ray can be used with applications running on [EC2](Cloud%20Computing/AWS/Compute/EC2.md), [ECS](Cloud%20Computing/AWS/Compute/ECS.md), [Lambda](Cloud%20Computing/AWS/Compute/Lambda.md), and [Elastic Beanstalk](Elastic%20Beanstalk)
+• X-Ray can be used with applications running on [EC2](Cloud%20Computing/AWS/Compute/EC2.md), [ECS](Cloud%20Computing/AWS/Compute/ECS.md), [Lambda](Cloud%20Computing/AWS/Compute/Lambda.md), and [Elastic Beanstalk](Cloud%20Computing/AWS/Compute/EB.md)
 • You must integrate the X-Ray SDK with your application and install the X-Ray agent
 • The AWS X-Ray agent is a software application that gathers raw segment data and relays it to the AWS X-Ray service
 • The agent works in conjunction with the AWS X-Ray SDKs so that data sent by the SDKs can reach the X-Ray service

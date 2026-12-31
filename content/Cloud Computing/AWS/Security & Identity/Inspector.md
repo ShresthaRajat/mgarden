@@ -21,6 +21,6 @@ Amazon Inspector is an managed [AWS](Cloud%20Computing/AWS/AWS.md) service which
 • Price based on the number of instance assessments
 
 ## Host Assessments
-• Assessments: Vulnerable software ([CVE](CVE)), host hardening (CIS benchmarks), and security best practices
-• Requires an agent (auto-install with [SSM](SSM) Run Command)
+• Assessments: Vulnerable software (CVE), host hardening (CIS benchmarks), and security best practices
+• Requires an agent (auto-install with [SSM](Cloud%20Computing/AWS/Application%20Integration/AWS%20Systems%20manager.md) Run Command)
 • Price based on the number of instance assessments

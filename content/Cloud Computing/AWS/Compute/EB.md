@@ -9,7 +9,7 @@ date modified: Monday, July 10th 2023, 12:40:43 am
 #aws #cloud 
 
 
-A PaaS solution from [AWS](Cloud%20Computing/AWS/AWS.md) to make deployment of web apps easier by providing a fully managed environment. It makes deployment of the application a lot easier just like [Heroku](Heroku).
+A PaaS solution from [AWS](Cloud%20Computing/AWS/AWS.md) to make deployment of web apps easier by providing a fully managed environment. It makes deployment of the application a lot easier just like Heroku.
 
 It can launch all of the required resources for the Operating the Application on AWS by provisioning resources like [EC2](Cloud%20Computing/AWS/Compute/EC2.md), [ASG](Cloud%20Computing/AWS/Compute/ASG.md), [ELB](Cloud%20Computing/AWS/Compute/ELB.md), [SQS](Cloud%20Computing/AWS/Application%20Integration/SQS.md) etc. by storing the code to [S3](Cloud%20Computing/AWS/Storage/S3.md) and creating them within your chosen [VPC](Cloud%20Computing/AWS/Networking/VPC.md).
 

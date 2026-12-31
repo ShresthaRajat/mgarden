@@ -12,7 +12,7 @@ Moving a live [[Databases|database]] to a new home — different engine, differe
 
 **How:** snapshot the source at time `T`. Restore to target. Replay the source's transaction log from `T` forward until target catches up. Cut over.
 
-**Tools:** [[AWS DMS]] (Full Load + [[CDC]]), native logical replication, MySQL binlog + tools like [[Maxwell]]/[[Debezium]].
+**Tools:** [[AWS DMS]] (Full Load + CDC), native logical replication, MySQL binlog + tools like Maxwell/Debezium.
 
 **Pros:**
 - Application doesn't change — it points at one database before, another after.
@@ -49,7 +49,7 @@ Moving a live [[Databases|database]] to a new home — different engine, differe
 2. **Tail** — set up a CDC stream for changes after the backfill cutoff.
 3. Once tail is real-time, cut reads/writes over.
 
-This is what DMS does internally; you can also build it yourself with custom backfill + Debezium/[[Kafka]] tail.
+This is what DMS does internally; you can also build it yourself with custom backfill + Debezium/Kafka tail.
 
 **Pros:**
 - Decouples bulk move from ongoing replication.

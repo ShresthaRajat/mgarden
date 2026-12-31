@@ -6,7 +6,7 @@ date modified: Monday, July 10th 2023, 12:40:42 am
 ---
 #Azure #cloud #Kubernetes #microservices #managed-kubernetes-cluster
 
-AKS is a fully managed [Kubernetes](Microservice%20Architecture/Kubernetes/Kubernetes.md) container management service by Microsoft [Azure](Cloud%20Computing/Azure/Azure.md). Along with [Azure DevOps](DevOps/CICD/Azure%20DevOps.md) It offers a robust Serverless Continios Integration and Contious Deployment experience ([[CICD]]). 
+AKS is a fully managed [Kubernetes](Microservice%20Architecture/Kubernetes/Kubernetes.md) container management service by Microsoft [Azure](Cloud%20Computing/Azure/Azure.md). Along with [Azure DevOps](DevOps/CICD/Azure%20DevOps.md) It offers a robust Serverless Continios Integration and Contious Deployment experience (CICD). 
 
 In AKS the users will just need to pay for the nodes that are being used. Which means the other services such as the Azure managed Control pane is free AKSAKSof cost.
 
@@ -51,7 +51,7 @@ Services can be of several types. Each type changes the behavior of the applicat
     
 -   **LoadBalancer**: This value exposes the service externally by using Azure's load-balancing solution. When created, this resource spins up an Azure Load Balancer resource within your Azure subscription. Also, this type automatically creates a `NodePort` service to which the load balancer's traffic is redirected and a `ClusterIP` service to forward it internally.
     
--   **ExternalName**: This value maps the service by using a [[DNS]] resolution through a CNAME record. You use this service type to direct traffic to services that exist outside the Kubernetes cluster.
+-   **ExternalName**: This value maps the service by using a [[Networking/DNS|DNS]] resolution through a CNAME record. You use this service type to direct traffic to services that exist outside the Kubernetes cluster.
 
 ## Ingress Controller
 Ingress controllers provide the capability to deploy and expose your applications to the world without the need to configure network-related services. 

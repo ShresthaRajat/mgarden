@@ -6,7 +6,7 @@ date modified: 2026-04-29
 ---
 #cloud #IaC #terraform #import #claude-curated
 
-Importing existing infrastructure into [[Terraform]] used to mean a one-shot `terraform import` CLI command that mutated [[state file|state]] immediately and produced no reviewable diff. Terraform 1.5 introduced a declarative `import` block that fixes most of those ergonomics — imports happen during `plan`, are visible in PR review, and live in version control like any other resource definition. See [[Terraform CLI with Cloud Hybrid]] for the older CLI workflow.
+Importing existing infrastructure into [[Terraform]] used to mean a one-shot `terraform import` CLI command that mutated state immediately and produced no reviewable diff. Terraform 1.5 introduced a declarative `import` block that fixes most of those ergonomics — imports happen during `plan`, are visible in PR review, and live in version control like any other resource definition. See [[Terraform CLI with Cloud Hybrid]] for the older CLI workflow.
 
 ## CLI vs declarative import
 
@@ -18,8 +18,8 @@ This works but has problems:
 
 - The state mutation happens the moment the command runs — no plan, no review.
 - The imported resource has no configuration yet; the next `plan` shows a huge diff between the discovered attributes and the empty resource block.
-- If you ran the command in the wrong [[workspaces|workspace]] or environment, recovery is `state rm`.
-- It doesn't compose with code review or [[CI/CD|CI]] gates.
+- If you ran the command in the wrong workspace or environment, recovery is `state rm`.
+- It doesn't compose with code review or CI gates.
 
 The declarative form moves the same operation into the config:
 
@@ -57,7 +57,7 @@ removed {
 }
 ```
 
-This declaratively removes a resource from state without destroying it — the equivalent of `terraform state rm`, but reviewable and version-controlled. Use it when migrating a resource out of one root [[modules|module]] into another, or when an out-of-band tool now owns the resource — a common cause of [[Terraform State Drift]].
+This declaratively removes a resource from state without destroying it — the equivalent of `terraform state rm`, but reviewable and version-controlled. Use it when migrating a resource out of one root module into another, or when an out-of-band tool now owns the resource — a common cause of [[Terraform State Drift]].
 
 `destroy = false` is what distinguishes "remove from state, leave the infra alone" from a normal resource deletion.
 
@@ -76,11 +76,11 @@ The "iterate until diff is empty" loop is the bulk of the work. Pay attention to
 
 ## Limitations
 
-- **Not all resources support import.** Each [[providers|provider]] implements `Importer` per resource type. Check the resource's docs page for a usage example. AWS coverage is broad; some smaller providers leave gaps. The [[Cloudflare Terraform Provider Pitfalls|Cloudflare provider]] has notable gaps here.
+- **Not all resources support import.** Each provider implements `Importer` per resource type. Check the resource's docs page for a usage example. AWS coverage is broad; some smaller providers leave gaps. The [[Cloudflare Terraform Provider Pitfalls|Cloudflare provider]] has notable gaps here.
 - **Multi-instance resources are awkward.** A resource with `for_each` or `count` must be imported instance by instance — `module.x.aws_iam_role.this["read"]` — and the addresses can be tricky to construct. TF 1.7+ supports `for_each` inside an `import` block which helps.
 - **Computed-only attributes can mislead.** Some attributes are populated by the provider after creation and cannot be set in config; they show up in state but not as plan diffs. This is normal but confusing on first contact.
 - **Cross-region or cross-account imports** require the provider alias to be configured before the import block can target the right account.
-- **Sensitive data** — imported state may contain attributes the provider considers sensitive (passwords, tokens). Handle the state file accordingly — see [[Cyber Security]] and consider [[Vault]] or [[Secrets Manager]].
+- **Sensitive data** — imported state may contain attributes the provider considers sensitive (passwords, tokens). Handle the state file accordingly — see [[Cyber Security]] and consider Vault or Secrets Manager.
 
 ## When CLI is still right
 
