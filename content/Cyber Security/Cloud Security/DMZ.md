@@ -1,4 +1,5 @@
 ---
+draft: true
 tags: [cyber-security, cloud-security]
 title: DMZ
 date created: Monday, July 10th 2023, 12:40:08 am

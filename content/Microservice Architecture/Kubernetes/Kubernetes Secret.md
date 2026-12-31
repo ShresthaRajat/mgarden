@@ -1,4 +1,5 @@
 ---
+draft: true
 tags: [Kubernetes, microservices, security]
 title: Kubernetes Secrets
 aliases: [Kubernetes Secrets]

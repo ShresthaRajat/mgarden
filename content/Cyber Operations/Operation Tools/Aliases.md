@@ -1,4 +1,5 @@
 ---
+draft: true
 tags: [linux, cli, zsh]
 title: Linux CLI Aliases
 aliases: [Linux CLI Aliases]

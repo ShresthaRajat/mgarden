@@ -1,3 +1,6 @@
+---
+draft: true
+---
 # Storage Accounts
 #cloud #Azure #storage 
 

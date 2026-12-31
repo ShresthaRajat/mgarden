@@ -1,4 +1,5 @@
 ---
+draft: true
 tags: [Azure, cloud, security, security-groups]
 title: NSG (Network Security Groups)
 aliases: [NSG (Network Security Groups)]

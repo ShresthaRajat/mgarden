@@ -84,7 +84,6 @@ To setup a basic AKS cluster which simply hosts a static webapp.
 		- Configure other settings (node-pools, authentication, networking, Integration and tags)
 		- Create the cluster
 3.  copy the [azure-vote deployment yml](https://github.com/Azure-Samples/azure-voting-app-redis/blob/master/azure-vote-all-in-one-redis.yaml) and apply it
-TODO: modify yml to run simple nginx webserver to host a page
 
 ```bash
 # create a container registry and resource group

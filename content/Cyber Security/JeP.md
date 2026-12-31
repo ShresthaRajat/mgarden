@@ -1,4 +1,5 @@
 ---
+draft: true
 tags: [cyber-security, security]
 title: Just Enough Privileges
 aliases: [Just Enough Privileges]

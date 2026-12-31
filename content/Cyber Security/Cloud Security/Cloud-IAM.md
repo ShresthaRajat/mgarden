@@ -1,4 +1,5 @@
 ---
+draft: true
 tags: [cyber-security, cloud-security]
 title: Identity and Access Management
 aliases: [Identity and Access Management]
