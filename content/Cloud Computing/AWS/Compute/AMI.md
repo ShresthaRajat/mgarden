@@ -1,8 +1,8 @@
 ---
 tags: [aws, cloud, compute, packer]
-title: Application Mirror image (AMI)
+title: Amazon Machine Image (AMI)
 aliases: [Application Mirror image (AMI)]
-linter-yaml-title-alias: Application Mirror image (AMI)
+linter-yaml-title-alias: Amazon Machine Image (AMI)
 date created: Monday, July 10th 2023, 12:40:08 am
 date modified: Monday, July 10th 2023, 12:40:43 am
 ---

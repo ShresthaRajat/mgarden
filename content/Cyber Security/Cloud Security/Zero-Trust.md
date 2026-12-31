@@ -32,7 +32,7 @@ Another important dimension of SoD is that no individual should have multiple ro
 
 ### Least privilege access
 
-In practice, the segregation of duties is achieved by giving each user a role with [[Least Privilages|least privilege access]], meaning that every user or device within the network can access only the most essential resources they need, and nothing else. The benefit is that if that user’s credentials or device is compromised by an outside attack, a hacker would only have access to that device’s environment, and nothing more than that, which reduces the potential security risk.
+In practice, the segregation of duties is achieved by giving each user a role with [[Least Privileges|least privilege access]], meaning that every user or device within the network can access only the most essential resources they need, and nothing else. The benefit is that if that user’s credentials or device is compromised by an outside attack, a hacker would only have access to that device’s environment, and nothing more than that, which reduces the potential security risk.
 
 ### Microsegmentation
 

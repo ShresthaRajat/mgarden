@@ -34,7 +34,7 @@ Cadence: tabletop quarterly, full-restore at least annually for Tier 1 systems. 
 The folklore is well-founded. An untested DR plan fails for a thousand small reasons:
 
 - The runbook references a Confluence page that's been moved.
-- The [[IAM]] role used in the runbook had its permissions tightened a year ago. (See [[Least Privilages]].)
+- The [[IAM]] role used in the runbook had its permissions tightened a year ago. (See [[Least Privileges]].)
 - The DR [[Terraform]] state references a module that no longer exists in the registry.
 - The on-call engineer doesn't have credentials for the backup account.
 - The certificate used by the [[failover]] endpoint has expired.

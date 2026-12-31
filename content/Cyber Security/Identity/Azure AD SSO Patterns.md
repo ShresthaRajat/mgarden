@@ -87,7 +87,7 @@ Entra distinguishes single-tenant from multi-tenant apps. Multi-tenant means use
 ## See also
 
 - [[MFA]]
-- [[Least Privilages]]
+- [[Least Privileges]]
 - [[SCIM]]
 - [[OAuth Redirect URL Management]]
 - [[JWT]]

@@ -1,8 +1,8 @@
 ---
 tags: [cyber-security, security]
-title: Advanced Presist Threat (APT)
+title: Advanced Persistent Threat (APT)
 aliases: [Advanced Presist Threat (APT)]
-linter-yaml-title-alias: Advanced Presist Threat (APT)
+linter-yaml-title-alias: Advanced Persistent Threat (APT)
 date created: Monday, July 10th 2023, 12:40:08 am
 date modified: Monday, July 10th 2023, 12:40:42 am
 ---

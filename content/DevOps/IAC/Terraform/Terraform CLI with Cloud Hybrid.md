@@ -73,7 +73,7 @@ terraform login
 
 This opens a browser, prompts you to generate a user token, and writes it to `~/.terraform.d/credentials.tfrc.json`. Subsequent CLI commands against any workspace in that organisation use the token automatically.
 
-For [[CI/CD|CI]] runners use a team API token (or a workspace-scoped token) and inject it via `TF_TOKEN_app_terraform_io=<token>` rather than running `terraform login` in a non-interactive context. Apply [[Least Privilages|least privileges]] when scoping the token.
+For [[CI/CD|CI]] runners use a team API token (or a workspace-scoped token) and inject it via `TF_TOKEN_app_terraform_io=<token>` rather than running `terraform login` in a non-interactive context. Apply [[Least Privileges|least privileges]] when scoping the token.
 
 ## The risk of CLI bypass
 

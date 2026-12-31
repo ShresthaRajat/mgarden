@@ -102,7 +102,7 @@ Hard to test in production. Useful tools:
 ## See also
 
 - [[MFA]]
-- [[Least Privilages]]
+- [[Least Privileges]]
 - [[JIT]]
 - [[JeP]]
 - [[Azure AD SSO Patterns]]

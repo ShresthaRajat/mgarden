@@ -1,7 +1,7 @@
 ---
 tags: [aws, cloud, networking, storage]
 title: AWS Storage Gateway
-aliases: [AWS Storage Gateway]
+aliases: [AWS Storage Gateway, "Cloud Computing/AWS/Storage/AWS Storate Gateway"]
 linter-yaml-title-alias: AWS Storage Gateway
 date created: Monday, July 10th 2023, 12:40:08 am
 date modified: Monday, July 10th 2023, 12:40:43 am

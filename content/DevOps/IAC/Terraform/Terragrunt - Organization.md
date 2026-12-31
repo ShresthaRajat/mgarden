@@ -1,8 +1,8 @@
 ---
 tags: [terraform, IaC]
-title: Organizaing Terragrunt
-aliases: [Organizaing Terragrunt]
-linter-yaml-title-alias: Organizaing Terragrunt
+title: Organizing Terragrunt
+aliases: [Organizaing Terragrunt, "DevOps/IAC/Terraform/Terragrunt - Organiztion"]
+linter-yaml-title-alias: Organizing Terragrunt
 date created: Monday, July 10th 2023, 12:40:08 am
 date modified: Monday, July 10th 2023, 12:40:42 am
 ---

@@ -1,3 +1,6 @@
+---
+aliases: ["Cloud Computing/Azure/Applicaiton Gateway"]
+---
 # Application Gateway
 #cloud #Azure 
 

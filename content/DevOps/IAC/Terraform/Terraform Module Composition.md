@@ -48,7 +48,7 @@ module "network" {
 }
 ```
 
-The shared module owns the resource definitions; the root module owns the wiring (which env, which variable values, which outputs to surface). State lives at the root level — one state file per env. [[Terragrunt]] formalises this layout further; see [[Terragrunt - Organiztion]].
+The shared module owns the resource definitions; the root module owns the wiring (which env, which variable values, which outputs to surface). State lives at the root level — one state file per env. [[Terragrunt]] formalises this layout further; see [[Terragrunt - Organization]].
 
 ## When to extract a module: rule of three
 

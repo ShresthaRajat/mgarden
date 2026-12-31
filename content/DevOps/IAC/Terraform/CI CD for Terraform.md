@@ -109,7 +109,7 @@ The advantage is you're not paying per-resource and you can shape the pipeline h
 - **One workspace per environment.** Don't try to use Terraform CLI [[workspaces]] (`terraform workspace`) to manage prod and dev in one config. Separate root [[modules]] with separate state files. Keeps blast radius small and policies easier. See [[Terraform Module Composition]].
 - **Pinned Terraform version.** `required_version` in config plus a CI step that asserts the version. Avoids "works on my laptop" plan drift.
 - **Provider lockfile in the repo.** `.terraform.lock.hcl` is committed so CI and laptops resolve identical [[providers|provider]] versions.
-- **No long-lived cloud credentials in CI.** OIDC into AWS / GCP / Azure to mint short-lived creds per run. Apply [[Least Privilages]] on the assumed [[IAM]] role.
+- **No long-lived cloud credentials in CI.** OIDC into AWS / GCP / Azure to mint short-lived creds per run. Apply [[Least Privileges]] on the assumed [[IAM]] role.
 - **Plan-then-apply, not plan-and-apply.** The PR shows the plan; merge applies the same plan. Don't re-plan on apply or you risk applying something different to what was reviewed.
 
 ## Choosing

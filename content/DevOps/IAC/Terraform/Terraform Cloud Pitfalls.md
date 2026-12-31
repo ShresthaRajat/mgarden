@@ -72,7 +72,7 @@ Operational issues:
 - Rotation needs coordination — re-authorising the OAuth app is one click but can briefly take all VCS triggers offline.
 - If the user who originally connected the integration leaves and their account is offboarded, the integration may break.
 
-Mitigation: connect via a long-lived service account or a GitHub App rather than a personal account. Document the rotation procedure. Pair with [[Least Privilages]] on the linked account.
+Mitigation: connect via a long-lived service account or a GitHub App rather than a personal account. Document the rotation procedure. Pair with [[Least Privileges]] on the linked account.
 
 ## Workspace name limits and naming
 

@@ -71,7 +71,7 @@ Concrete benefits:
 - **Putting application AWS calls under the execution role.** The application code does not assume the execution role — it assumes the task role. Permissions there have no effect on running app calls.
 - **Reusing the EC2 instance profile in place of the task role.** On EC2 launch type, if no task role is set, the SDK can fall through to the instance profile credentials. That is over-permissioned and not what you want.
 
-## [[Least Privilages|Least privilege]] patterns
+## [[Least Privileges|Least privilege]] patterns
 
 - One task role per service. Resist the urge to share.
 - Resource-scoped statements (`Resource: arn:aws:s3:::my-bucket/prefix/*`) instead of `*`.

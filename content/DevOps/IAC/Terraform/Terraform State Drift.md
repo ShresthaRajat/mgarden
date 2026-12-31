@@ -108,7 +108,7 @@ For large estates, paying for TFC's drift detection (or running [[Atlantis]] equ
 
 Drift recovery is straightforward; preventing drift is cultural.
 
-- Make config the only writeable interface. Console access is read-only or break-glass. Pair with [[Least Privilages]] [[IAM]] roles.
+- Make config the only writeable interface. Console access is read-only or break-glass. Pair with [[Least Privileges]] [[IAM]] roles.
 - Require all changes through PR. CLI bypass is documented and reviewed (see [[Terraform CLI with Cloud Hybrid]]).
 - Use `lifecycle { ignore_changes = [...] }` for attributes that genuinely belong to another tool — this is "officially sanctioned drift" rather than untracked drift.
 - Run drift detection often enough that whoever caused the drift still remembers what they did. [[Terraform Cloud Pitfalls]] notes how TFC's own drift feature can surprise.

@@ -35,7 +35,7 @@ Symptoms:
 
 **Mitigation:**
 
-- Treat the dashboard as **read-only** for any TF-managed resource. Enforce via [[IAM]] where possible, applying [[Least Privilages]].
+- Treat the dashboard as **read-only** for any TF-managed resource. Enforce via [[IAM]] where possible, applying [[Least Privileges]].
 - For managed rulesets, define overrides explicitly in `cloudflare_ruleset` resources.
 - Run `terraform plan` on a schedule and alert on drift.
 

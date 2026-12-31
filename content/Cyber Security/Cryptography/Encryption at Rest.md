@@ -1,8 +1,8 @@
 ---
 tags: [cyber-security, security, encryption]
-title: Encryption in rest
-aliases: [Encryption in rest]
-linter-yaml-title-alias: Encryption in rest
+title: Encryption at rest
+aliases: [Encryption in rest, "Cyber Security/Cryptography/Encryption in Rest"]
+linter-yaml-title-alias: Encryption at rest
 date created: Monday, July 10th 2023, 12:40:08 am
 date modified: Monday, July 10th 2023, 12:40:42 am
 ---

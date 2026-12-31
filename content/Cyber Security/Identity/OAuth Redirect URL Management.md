@@ -96,7 +96,7 @@ Even with strict `redirect_uri` validation, related parameters can be abused:
 ## See also
 
 - [[MFA]]
-- [[Least Privilages]]
+- [[Least Privileges]]
 - [[SCIM]]
 - [[Azure AD SSO Patterns]]
 - [[DNS]]

@@ -8,7 +8,7 @@ date modified: Monday, July 10th 2023, 12:40:43 am
 ---
 #aws #cloud 
 
-Service control policies (SCPs) is a feature by [AWS](Cloud%20Computing/AWS/AWS.md) providing **a type of organization policy that you can use to manage permissions in your [AWS Organization](Cloud%20Computing/AWS/Organizations/AWS%20Organization.md). SCPs offer central control over the maximum available permissions for all accounts in your organization, supporting [[Least Privilages]] across an org.
+Service control policies (SCPs) is a feature by [AWS](Cloud%20Computing/AWS/AWS.md) providing **a type of organization policy that you can use to manage permissions in your [AWS Organization](Cloud%20Computing/AWS/Organizations/AWS%20Organization.md). SCPs offer central control over the maximum available permissions for all accounts in your organization, supporting [[Least Privileges]] across an org.
 
 ![Pasted image 20230225014157](Attachments/Pasted%20image%2020230225014157.png)
 Explicit deny overrides any allows later levels

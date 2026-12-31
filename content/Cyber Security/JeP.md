@@ -8,4 +8,4 @@ date modified: Monday, July 10th 2023, 12:40:42 am
 ---
 #cyber-security #security 
 
-JEP is a synonym to Least Privileged Access, see [Least Privilages](Cyber%20Security/Least%20Privilages.md).
+JEP is a synonym to Least Privileged Access, see [Least Privileges](Cyber%20Security/Least%20Privileges.md).

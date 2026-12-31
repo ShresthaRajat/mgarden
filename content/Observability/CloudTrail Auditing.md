@@ -52,7 +52,7 @@ Deliver the logs to an S3 bucket in a **separate, locked-down audit account**. T
 
 ### Least-privilege reader
 
-The IAM principals that read logs (security analysts, automated detectors) should have read-only access ([[Least Privilages|least privilege]]). Write and delete on the audit bucket should be restricted to the CloudTrail service principal itself.
+The IAM principals that read logs (security analysts, automated detectors) should have read-only access ([[Least Privileges|least privilege]]). Write and delete on the audit bucket should be restricted to the CloudTrail service principal itself.
 
 ## Querying
 

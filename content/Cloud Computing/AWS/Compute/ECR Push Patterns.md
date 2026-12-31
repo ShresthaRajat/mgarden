@@ -33,7 +33,7 @@ A push from CI requires two layers of permissions.
 - `ecr:CompleteLayerUpload`
 - `ecr:PutImage`
 
-A [[Least Privilages|least-privilege]] CI policy:
+A [[Least Privileges|least-privilege]] CI policy:
 
 ```json
 {

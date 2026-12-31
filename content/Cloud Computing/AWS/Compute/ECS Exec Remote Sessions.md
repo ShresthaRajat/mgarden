@@ -90,7 +90,7 @@ This pattern replaces "SSH bastion + tail audit logs" with a managed equivalent 
 
 ## Operational guardrails
 
-- Treat ECS Exec like sudo: scoped [[IAM]], not granted by default to engineers. Apply [[Least Privilages|least privilege]].
+- Treat ECS Exec like sudo: scoped [[IAM]], not granted by default to engineers. Apply [[Least Privileges|least privilege]].
 - Wrap with a "break-glass" workflow that pages on use in production.
 - Disable Exec on services where the runtime should be immutable (anything regulatory) by setting `enableExecuteCommand: false` and denying `ecs:ExecuteCommand` in the task's resource policy.
 - Rotate the cluster's session-log encryption key and review log access policies during audits.
