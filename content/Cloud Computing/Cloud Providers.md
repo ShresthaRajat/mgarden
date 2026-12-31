@@ -27,7 +27,6 @@ Cloud is basically someone else's computer. This practice abstracts away the hea
 ### IaaS
 	Infrastructure as a Service barebone services that needs to be 
 
-![Cloud *aaS](Attachments/Cloud%20*aaS.png)
 ## Cloud Computing Deployment Models
 
 ### **Cloud**
