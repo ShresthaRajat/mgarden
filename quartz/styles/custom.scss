@@ -56,3 +56,9 @@ body[data-slug="index"] .tags {
     font-size: 1.2rem;
   }
 }
+
+// Links to unpublished notes (see processors/filter.ts) read as plain text.
+article a.unpublished {
+  color: inherit;
+  font-weight: inherit;
+}
