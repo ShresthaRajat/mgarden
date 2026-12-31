@@ -70,7 +70,6 @@ type TweenNode = {
 
 async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
   const slug = simplifySlug(fullSlug)
-  const visited = getVisited()
   removeAllChildren(graph)
 
   let {
@@ -184,6 +183,12 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     "--dark",
     "--darkgray",
     "--bodyFont",
+    "--graph-sand",
+    "--graph-clay",
+    "--graph-olive",
+    "--graph-slate",
+    "--graph-mauve",
+    "--graph-stone",
   ] as const
   const computedStyleMap = cssVars.reduce(
     (acc, key) => {
@@ -193,90 +198,46 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     {} as Record<(typeof cssVars)[number], string>,
   )
 
-  // brand palette — known tags map to canonical brand colors so the graph
-  // becomes a visual key for the topology of the garden
-  const brandColors: Record<string, string> = {
-    // AWS family — orange
-    aws: "#FF9900",
-    "aws-cdk": "#FF9900",
-    serverless: "#FF9900",
+  // muted palette (defined per theme in styles/custom.scss). Red is left for the current note.
+  const sand = computedStyleMap["--graph-sand"]
+  const clay = computedStyleMap["--graph-clay"]
+  const olive = computedStyleMap["--graph-olive"]
+  const slate = computedStyleMap["--graph-slate"]
+  const mauve = computedStyleMap["--graph-mauve"]
+  const stone = computedStyleMap["--graph-stone"]
+  const palette = [sand, clay, olive, slate, mauve, stone]
 
-    // Azure / Microsoft family — blue
-    azure: "#0078D4",
-    microsoft: "#0078D4",
-    aks: "#0078D4",
+  // known tag families keep one colour so the graph is a visual key for the garden
+  const families: [string, string[]][] = [
+    [sand, ["aws", "aws-cdk", "serverless", "devops", "ci-cd", "ci/cd"]],
+    [slate, ["azure", "microsoft", "aks", "kubernetes", "k8s", "helm"]],
+    [mauve, ["iac", "terraform", "tfc", "packer", "vault", "consul", "nomad", "hashicorp"]],
+    [clay, ["security", "cyber-security", "cyber-operations", "encryption"]],
+    [olive, ["networking", "gitops", "source-control", "git"]],
+    [stone, ["data-engineering", "data-lake", "observability", "monitoring", "logging"]],
+  ]
+  const tagColors = new Map(families.flatMap(([c, tags]) => tags.map((t) => [t, c] as const)))
 
-    // HashiCorp / IaC family — purple
-    iac: "#7B42BC",
-    terraform: "#7B42BC",
-    tfc: "#7B42BC",
-    packer: "#7B42BC",
-    vault: "#7B42BC",
-    consul: "#7B42BC",
-    nomad: "#7B42BC",
-    hashicorp: "#7B42BC",
-
-    // Security family — red
-    security: "#DC2626",
-    "cyber-security": "#DC2626",
-    "cyber-operations": "#DC2626",
-    encryption: "#DC2626",
-
-    // Kubernetes / CNCF — bright blue
-    kubernetes: "#326CE5",
-    k8s: "#326CE5",
-    helm: "#326CE5",
-
-    // Networking — teal/green
-    networking: "#10B981",
-
-    // GitOps / source control — emerald
-    gitops: "#22C55E",
-    "source-control": "#22C55E",
-    git: "#22C55E",
-
-    // DevOps / CI/CD — amber
-    devops: "#F59E0B",
-    "ci-cd": "#F59E0B",
-    "ci/cd": "#F59E0B",
-
-    // Data engineering — pink
-    "data-engineering": "#EC4899",
-    "data-lake": "#EC4899",
-
-    // Observability / monitoring — yellow
-    observability: "#FACC15",
-    monitoring: "#FACC15",
-    logging: "#FACC15",
-  }
-
-  // FNV-1a hash → desaturated HSL fallback for tags not in the brand map
+  // FNV-1a hash → palette fallback for tags not in a family
   const hashColor = (s: string) => {
     let hash = 2166136261
     for (let i = 0; i < s.length; i++) {
       hash ^= s.charCodeAt(i)
       hash = Math.imul(hash, 16777619) >>> 0
     }
-    const hue = hash % 360
-    // lower saturation/lightness so unknown tags don't compete with brand colors
-    return `hsl(${hue}, 35%, 55%)`
+    return palette[hash % palette.length]
   }
 
-  // Walk tags in order — first known brand wins, else hash the first tag.
+  // Walk tags in order — first known family wins, else hash the first tag.
   // Skip meta-tags that shouldn't drive color (index, claude-curated, home).
   const ignoredTags = new Set(["index", "claude-curated", "home"])
   const colorFromTags = (tags: string[]) => {
-    for (const tag of tags) {
-      const lower = tag.toLowerCase()
-      if (ignoredTags.has(lower)) continue
-      if (brandColors[lower]) return brandColors[lower]
-    }
-    const firstReal = tags.find((t) => !ignoredTags.has(t.toLowerCase()))
-    return firstReal ? hashColor(firstReal.toLowerCase()) : null
+    const real = tags.map((t) => t.toLowerCase()).filter((t) => !ignoredTags.has(t))
+    const known = real.find((t) => tagColors.has(t))
+    if (known) return tagColors.get(known)!
+    return real.length > 0 ? hashColor(real[0]) : null
   }
 
-  // calculate color — brand-aware: aws→orange, azure→blue, terraform/iac→purple,
-  // security→red, etc., with a desaturated hash fallback
   const color = (d: NodeData) => {
     const isCurrent = d.id === slug
     if (isCurrent) {

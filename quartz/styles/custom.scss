@@ -7,6 +7,25 @@
   --bodyFont: var(--titleFont);
 }
 
+// Graph node colours (read by components/scripts/graph.inline.ts).
+:root {
+  --graph-sand: #9a7b3f;
+  --graph-clay: #a0603f;
+  --graph-olive: #66724d;
+  --graph-slate: #52667a;
+  --graph-mauve: #775a73;
+  --graph-stone: #8a817c;
+}
+
+:root[saved-theme="dark"] {
+  --graph-sand: #c2a878;
+  --graph-clay: #b07d62;
+  --graph-olive: #8f9779;
+  --graph-slate: #7f909f;
+  --graph-mauve: #9d8198;
+  --graph-stone: #b9b0aa;
+}
+
 // =============================================================
 // Home page graph — make the body graph dominate the viewport.
 // Use body[data-slug="index"] for surgical targeting + !important
