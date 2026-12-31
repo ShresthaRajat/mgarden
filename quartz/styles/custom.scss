@@ -42,3 +42,10 @@ body[data-slug="index"] .content-meta,
 body[data-slug="index"] .tags {
   display: none !important;
 }
+
+// Keep the site title from wrapping to three lines on phones.
+@media (max-width: 600px) {
+  .sidebar .page-title {
+    font-size: 1.2rem;
+  }
+}
