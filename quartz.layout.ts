@@ -51,7 +51,10 @@ export const defaultContentPageLayout: PageLayout = {
       condition: isNotIndex,
     }),
     Component.ArticleTitle(),
-    Component.ContentMeta(),
+    Component.ConditionalRender({
+      component: Component.ContentMeta(),
+      condition: isNotIndex,
+    }),
     Component.TagList(),
     // The home-page hero graph — shows on / only, takes over the page
     Component.ConditionalRender({
