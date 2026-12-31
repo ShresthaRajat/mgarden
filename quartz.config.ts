@@ -8,7 +8,8 @@ import * as Plugin from "./quartz/plugins"
  */
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "Rajat Shrestha — Notes",
+    // non-breaking spaces, so a narrow screen wraps only after the dash
+    pageTitle: "Rajat\u00a0Shrestha\u00a0— Notes",
     pageTitleSuffix: " — Rajat Shrestha",
     enableSPA: true,
     enablePopovers: true,

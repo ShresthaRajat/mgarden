@@ -6,7 +6,8 @@ tags: [home]
 
 A sprawling map of my notes on cloud, security, DevOps, and adjacent rabbit holes. The graph above is the table of contents — every node is a note, every edge is a link I drew between two ideas while writing.
 
-**Click** a node to open it · **drag** to rearrange · **hover** to see neighbours · **scroll** to zoom.
+<p class="hint-mouse"><strong>Click</strong> a node to open it · <strong>drag</strong> to rearrange · <strong>hover</strong> to see neighbours · <strong>scroll</strong> to zoom.</p>
+<p class="hint-touch"><strong>Tap</strong> a node to open it · <strong>drag</strong> to rearrange · <strong>pinch</strong> to zoom.</p>
 
 Some notes are seedlings, some are evergreen. Most cross-link. There's no curated path through this — wander and pull threads.
 

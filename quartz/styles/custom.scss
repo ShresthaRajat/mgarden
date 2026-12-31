@@ -102,3 +102,18 @@ body footer {
 .backlinks ul.overflow.gradient-active {
   mask-image: linear-gradient(to bottom, black calc(100% - 1.5rem), rgba(0, 0, 0, 0.45) 100%);
 }
+
+// The home page graph hint, worded for the reader's pointer.
+.hint-touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .hint-mouse {
+    display: none;
+  }
+
+  .hint-touch {
+    display: block;
+  }
+}
