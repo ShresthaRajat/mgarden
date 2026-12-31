@@ -1,5 +1,5 @@
 ---
-title: mgarden
+title: Notes
 date: 2026-05-01
 tags: [home]
 ---
