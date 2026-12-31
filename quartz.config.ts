@@ -70,6 +70,8 @@ const config: QuartzConfig = {
       // before OFM turns the hashtags into links
       Plugin.LeadingTagLine(),
       Plugin.ObsidianFlavoredMarkdown({ enableInHtmlEmbed: false }),
+      // bookkeeping tag: stays in the notes, never shown on the site
+      Plugin.HideTags({ tags: ["claude-curated"] }),
       Plugin.GitHubFlavoredMarkdown(),
       Plugin.TableOfContents(),
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
